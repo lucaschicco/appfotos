@@ -12,14 +12,14 @@
     :root {
       --bg: #ffffff;
       --bg-secondary: #f5f5f3;
+      --bg-tertiary: #ebebea;
       --text: #1a1a1a;
       --text-secondary: #6b6b6b;
       --text-tertiary: #aaaaaa;
       --border: rgba(0,0,0,0.12);
-      --border-strong: rgba(0,0,0,0.25);
+      --border-strong: rgba(0,0,0,0.22);
       --radius-md: 8px;
       --radius-lg: 12px;
-      --accent: #1a1a1a;
       --blue: #378ADD;
       --blue-bg: #E6F1FB;
       --blue-text: #0C447C;
@@ -27,12 +27,15 @@
       --green-text: #3B6D11;
       --amber-bg: #FAEEDA;
       --amber-text: #854F0B;
+      --red-bg: #FCEBEB;
+      --red-text: #A32D2D;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #1c1c1a;
         --bg-secondary: #2a2a28;
+        --bg-tertiary: #333330;
         --text: #f0ede8;
         --text-secondary: #a0a09a;
         --text-tertiary: #606060;
@@ -44,6 +47,8 @@
         --green-text: #C0DD97;
         --amber-bg: #412402;
         --amber-text: #FAC775;
+        --red-bg: #501313;
+        --red-text: #F7C1C1;
       }
     }
 
@@ -59,13 +64,30 @@
     .wrap {
       width: 100%;
       max-width: 480px;
-      padding: 2rem 1.25rem 3rem;
-      display: flex;
-      flex-direction: column;
+      padding: 1.5rem 1.25rem 3rem;
     }
 
-    .screen { display: none; flex-direction: column; gap: 1rem; }
+    .screen { display: none; flex-direction: column; gap: 1rem; animation: fadein 0.18s ease; }
     .screen.active { display: flex; }
+    @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.25rem;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 0 4px 0 0;
+      line-height: 1;
+      flex-shrink: 0;
+    }
 
     .logo {
       font-size: 11px;
@@ -73,11 +95,10 @@
       color: var(--text-tertiary);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 0.25rem;
     }
 
     h1 {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 500;
       color: var(--text);
       line-height: 1.25;
@@ -86,7 +107,7 @@
     .subtitle {
       font-size: 15px;
       color: var(--text-secondary);
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
     .field-label {
@@ -111,7 +132,6 @@
       transition: border-color 0.15s;
       -webkit-appearance: none;
     }
-
     input[type="text"]:focus { border-color: var(--blue); }
 
     .btn-primary {
@@ -128,10 +148,26 @@
       transition: opacity 0.15s;
       -webkit-appearance: none;
     }
-
     .btn-primary:hover { opacity: 0.82; }
-    .btn-primary:active { opacity: 0.7; }
-    .btn-primary:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-primary:active { opacity: 0.65; }
+    .btn-primary:disabled { opacity: 0.28; cursor: not-allowed; }
+
+    .btn-blue {
+      width: 100%;
+      padding: 17px;
+      font-size: 16px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: opacity 0.15s;
+      -webkit-appearance: none;
+    }
+    .btn-blue:hover { opacity: 0.88; }
+    .btn-blue:disabled { opacity: 0.28; cursor: not-allowed; }
 
     .btn-secondary {
       width: 100%;
@@ -147,8 +183,23 @@
       transition: background 0.15s;
       -webkit-appearance: none;
     }
-
     .btn-secondary:hover { background: var(--bg-secondary); }
+
+    .btn-danger {
+      width: 100%;
+      padding: 15px;
+      font-size: 15px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      background: transparent;
+      color: var(--red-text);
+      border: 1px solid var(--red-text);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: background 0.15s;
+      -webkit-appearance: none;
+    }
+    .btn-danger:hover { background: var(--red-bg); }
 
     .info-box {
       background: var(--bg-secondary);
@@ -168,40 +219,33 @@
       line-height: 1.5;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      margin-top: 5px;
-    }
-
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
     .dot-ok { background: #639922; }
     .dot-warn { background: #BA7517; }
 
-    /* Upload zone */
-    .upload-zone {
+    .upload-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .upload-zone-sm {
       border: 2px dashed var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 2rem 1rem;
+      padding: 1.2rem 0.5rem;
       text-align: center;
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s;
       position: relative;
-      min-height: 170px;
+      min-height: 110px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 5px;
     }
-
-    .upload-zone:hover, .upload-zone.drag-over {
-      border-color: var(--blue);
-      background: var(--blue-bg);
-    }
-
-    .upload-zone input[type="file"] {
+    .upload-zone-sm:hover { border-color: var(--blue); background: var(--blue-bg); }
+    .upload-zone-sm input[type="file"] {
       position: absolute;
       inset: 0;
       opacity: 0;
@@ -210,48 +254,33 @@
       height: 100%;
       font-size: 0;
     }
+    .uz-icon { font-size: 22px; }
+    .uz-label { font-size: 13px; font-weight: 500; color: var(--text); }
+    .uz-hint { font-size: 11px; color: var(--text-tertiary); }
 
-    .upload-icon { font-size: 30px; }
-
-    .upload-count {
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    .upload-hint {
-      font-size: 13px;
-      color: var(--text-tertiary);
-    }
-
-    /* Preview grid */
-    .preview-grid {
+    .media-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
-    .preview-thumb {
+    .media-thumb {
       aspect-ratio: 1;
       border-radius: var(--radius-md);
       overflow: hidden;
       background: var(--bg-secondary);
       position: relative;
+      cursor: pointer;
     }
-
-    .preview-thumb img {
-      width: 100%;
-      height: 100%;
+    .media-thumb img, .media-thumb video {
+      width: 100%; height: 100%;
       object-fit: cover;
       display: block;
     }
-
-    .preview-thumb .rm-btn {
+    .media-thumb .rm-btn {
       position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 20px;
-      height: 20px;
+      top: 4px; right: 4px;
+      width: 20px; height: 20px;
       background: rgba(0,0,0,0.6);
       border-radius: 50%;
       display: flex;
@@ -262,54 +291,52 @@
       color: white;
       border: none;
       line-height: 1;
-      font-family: sans-serif;
+    }
+    .vid-badge {
+      position: absolute;
+      bottom: 4px; left: 4px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      font-size: 9px;
+      font-weight: 500;
+      padding: 2px 5px;
+      border-radius: 4px;
     }
 
-    /* Badge */
-    .depto-badge {
-      background: var(--blue-bg);
-      color: var(--blue-text);
-      font-size: 13px;
+    .badge {
+      font-size: 12px;
       font-weight: 500;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: var(--radius-md);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
+    .badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-green { background: var(--green-bg); color: var(--green-text); }
 
-    /* Progress */
     .progress-wrap {
       background: var(--bg-secondary);
       border-radius: 99px;
       height: 6px;
       overflow: hidden;
     }
-
     .progress-fill {
       height: 100%;
       background: var(--blue);
       border-radius: 99px;
       transition: width 0.25s ease;
     }
+    .status-msg { font-size: 14px; color: var(--text-secondary); text-align: center; }
 
-    .status-msg {
-      font-size: 14px;
-      color: var(--text-secondary);
-      text-align: center;
-    }
-
-    /* Done screen */
     .done-icon {
-      width: 60px;
-      height: 60px;
+      width: 58px; height: 58px;
       border-radius: 50%;
       background: var(--green-bg);
       color: var(--green-text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       margin: 0 auto;
       font-size: 26px;
     }
@@ -325,33 +352,24 @@
       line-height: 1.5;
     }
 
-    /* Session list */
     .session-list { display: flex; flex-direction: column; gap: 6px; }
 
     .session-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
+      padding: 13px 14px;
       background: var(--bg-secondary);
       border-radius: var(--radius-md);
       cursor: pointer;
+      gap: 8px;
+      transition: background 0.12s;
     }
+    .session-item:hover { background: var(--bg-tertiary); }
+    .sname { font-size: 15px; font-weight: 500; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .smeta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-    .session-item:hover { background: var(--border); }
-    .session-item .sname { font-size: 15px; font-weight: 500; color: var(--text); }
-    .session-item .scount { font-size: 12px; color: var(--text-secondary); }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 0.25rem 0;
-    }
-
-    /* Config screen */
-    .config-field { display: flex; flex-direction: column; gap: 6px; }
-
-    .config-field input[type="text"] { font-size: 16px; padding: 12px 14px; }
+    .divider { height: 1px; background: var(--border); margin: 0.25rem 0; }
 
     .alert {
       background: var(--amber-bg);
@@ -359,521 +377,856 @@
       font-size: 13px;
       padding: 10px 14px;
       border-radius: var(--radius-md);
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--blue);
-      font-size: 14px;
-      font-family: 'DM Sans', sans-serif;
-      cursor: pointer;
-      text-decoration: underline;
-      padding: 0;
+    .empty-msg { font-size: 14px; color: var(--text-tertiary); padding: 0.5rem 0; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
     }
+    .lightbox.open { display: flex; }
+    .lightbox img, .lightbox video {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: var(--radius-md);
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: white;
+      font-size: 22px;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lightbox-name { color: rgba(255,255,255,0.5); font-size: 13px; }
 
     .center { text-align: center; }
-    .gap-sm { gap: 0.5rem; }
   </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- ======================== SCREEN: AUTH ======================== -->
+  <!-- ══════ SCREEN: AUTH ══════ -->
   <div class="screen active" id="screen-auth">
-    <p class="logo">Relevamiento</p>
+    <div class="topbar"><p class="logo">Relevamiento</p></div>
     <h1>Organizá fotos<br>por departamento</h1>
-    <p class="subtitle">
-      Elegís el depto, sacás las fotos, y se guardan automáticamente en una carpeta de Drive con ese nombre.
-    </p>
-
+    <p class="subtitle">Las fotos se guardan en el dispositivo aunque no tengas internet. Opcionalmente también en Drive.</p>
     <div class="info-box">
       <div class="info-row">
-        <div class="dot dot-warn"></div>
-        <span>Necesitás configurar tu Google Client ID una sola vez para poder subir a Drive.</span>
+        <div class="dot dot-ok"></div>
+        <span>Las fotos quedan guardadas en este dispositivo aunque cierres la app.</span>
       </div>
       <div class="info-row">
         <div class="dot dot-ok"></div>
-        <span>Cada depto crea su propia subcarpeta. La sesión se guarda aunque salgas del navegador.</span>
+        <span>Podés subir a Drive después, depto por depto.</span>
       </div>
       <div class="info-row">
         <div class="dot dot-ok"></div>
-        <span>Funciona desde el celular: abre la cámara directamente.</span>
+        <span>Soporta fotos y videos. Abre la cámara directamente desde el celular.</span>
       </div>
     </div>
-
-    <button class="btn-primary" id="btn-go-config">Configurar Google Drive</button>
-    <button class="btn-secondary" id="btn-demo">Probar sin Drive (demo)</button>
+    <button class="btn-primary" id="btn-start-no-drive">Empezar</button>
+    <button class="btn-secondary" id="btn-go-config">Configurar Google Drive</button>
   </div>
 
-  <!-- ======================== SCREEN: CONFIG ======================== -->
+  <!-- ══════ SCREEN: CONFIG ══════ -->
   <div class="screen" id="screen-config">
-    <p class="logo">Configuración</p>
-    <h1>Conectar Drive</h1>
-    <p class="subtitle">
-      Ingresá tu Google OAuth Client ID. Solo se necesita una vez y queda guardado en este dispositivo.
-    </p>
-
-    <div class="alert">
-      <strong>¿Cómo obtenerlo?</strong><br>
-      1. Entrá a <em>console.cloud.google.com</em><br>
-      2. Creá un proyecto → APIs → Drive API → Credenciales<br>
-      3. Tipo: "ID de cliente OAuth" → Aplicación web<br>
-      4. Orígenes autorizados: la URL donde abras este archivo<br>
-      5. Copiá el Client ID y pegalo abajo.
+    <div class="topbar">
+      <button class="back-btn" id="btn-back-from-config">←</button>
+      <p class="logo">Configuración</p>
     </div>
-
-    <div class="config-field">
+    <h1>Conectar Drive</h1>
+    <div class="alert">
+      <strong>Cómo obtener el Client ID (gratis):</strong><br>
+      1. console.cloud.google.com → Nuevo proyecto<br>
+      2. Biblioteca → Drive API → Habilitar<br>
+      3. Credenciales → Crear → OAuth → Aplicación web<br>
+      4. Orígenes autorizados JS: la URL de este archivo<br>
+      5. Copiá el Client ID y pegalo abajo
+    </div>
+    <div>
       <p class="field-label">Google OAuth Client ID</p>
       <input type="text" id="input-client-id" placeholder="123456789.apps.googleusercontent.com" autocomplete="off" />
     </div>
-
-    <div class="config-field">
-      <p class="field-label">Nombre del edificio (opcional)</p>
+    <div>
+      <p class="field-label">Nombre del edificio</p>
       <input type="text" id="input-edificio" placeholder="Ej: Edificio Palermo 2024" autocomplete="off" />
     </div>
-
     <button class="btn-primary" id="btn-save-config">Guardar y conectar Drive</button>
-    <button class="btn-secondary" id="btn-back-auth">Volver</button>
+    <button class="btn-secondary" id="btn-use-without-drive">Usar sin Drive</button>
   </div>
 
-  <!-- ======================== SCREEN: DEPTO ======================== -->
+  <!-- ══════ SCREEN: DEPTO ══════ -->
   <div class="screen" id="screen-depto">
-    <p class="logo">Relevamiento</p>
+    <div class="topbar">
+      <p class="logo" id="depto-screen-logo">Relevamiento</p>
+    </div>
     <h1>¿Qué departamento?</h1>
-    <p class="subtitle">Ingresá el identificador antes de sacar las fotos.</p>
-
     <div>
       <p class="field-label">Número o nombre del depto</p>
       <input type="text" id="input-depto" placeholder="Ej: 3B, PB Local 2, Terraza" autocomplete="off" />
     </div>
-
     <div id="recent-wrap" style="display:none;">
-      <p class="field-label">Deptos de esta sesión</p>
+      <p class="field-label">Esta sesión — tocá para volver a un depto</p>
       <div id="recent-list" class="session-list"></div>
     </div>
-
     <button class="btn-primary" id="btn-ir-fotos" disabled>Ir a fotos</button>
-    <button class="btn-secondary" id="btn-ver-sesion-from-depto">Ver sesión</button>
+    <button class="btn-secondary" id="btn-ver-sesion-from-depto">Ver sesión completa</button>
   </div>
 
-  <!-- ======================== SCREEN: FOTOS ======================== -->
+  <!-- ══════ SCREEN: FOTOS ══════ -->
   <div class="screen" id="screen-fotos">
-    <p class="logo">Relevamiento</p>
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <h1>Fotos</h1>
-      <span class="depto-badge" id="fotos-badge">—</span>
+    <div class="topbar">
+      <button class="back-btn" id="btn-back-from-fotos">←</button>
+      <p class="logo">Fotos</p>
+      <span class="badge badge-blue" id="fotos-badge">—</span>
+    </div>
+    <h1>Agregar archivos</h1>
+
+    <div class="upload-row">
+      <div class="upload-zone-sm">
+        <input type="file" id="file-input-photo" accept="image/*" multiple capture="environment" />
+        <div class="uz-icon">📷</div>
+        <p class="uz-label">Fotos</p>
+        <p class="uz-hint">JPG, PNG, HEIC</p>
+      </div>
+      <div class="upload-zone-sm">
+        <input type="file" id="file-input-video" accept="video/*" multiple capture="environment" />
+        <div class="uz-icon">🎥</div>
+        <p class="uz-label">Videos</p>
+        <p class="uz-hint">MP4, MOV</p>
+      </div>
     </div>
 
-    <div class="upload-zone" id="upload-zone">
-      <input type="file" id="file-input" accept="image/*" multiple capture="environment" />
-      <div class="upload-icon">📷</div>
-      <p class="upload-count" id="upload-count">Tocá para sacar o elegir fotos</p>
-      <p class="upload-hint">Podés seleccionar varias a la vez</p>
+    <div id="pending-section" style="display:none;">
+      <p class="field-label" id="pending-label">Archivos a guardar</p>
+      <div id="pending-grid" class="media-grid"></div>
     </div>
 
-    <div id="preview-grid" class="preview-grid" style="display:none;"></div>
+    <div id="saved-section" style="display:none;">
+      <p class="field-label">Ya guardados en este depto</p>
+      <div id="saved-grid" class="media-grid"></div>
+    </div>
 
-    <button class="btn-primary" id="btn-subir" disabled>Guardar en Drive</button>
+    <button class="btn-primary" id="btn-guardar-local" disabled>Guardar en dispositivo</button>
+    <div id="drive-btn-wrap" style="display:none;">
+      <button class="btn-blue" id="btn-subir-drive" disabled>Guardar en dispositivo y subir a Drive</button>
+    </div>
     <button class="btn-secondary" id="btn-cambiar-depto">Cambiar departamento</button>
   </div>
 
-  <!-- ======================== SCREEN: UPLOADING ======================== -->
+  <!-- ══════ SCREEN: UPLOADING ══════ -->
   <div class="screen" id="screen-uploading">
-    <p class="logo">Relevamiento</p>
-    <h1>Subiendo fotos...</h1>
+    <div class="topbar"><p class="logo">Relevamiento</p></div>
+    <h1 id="uploading-title">Guardando...</h1>
     <p class="status-msg" id="upload-status">Preparando...</p>
     <div class="progress-wrap">
       <div class="progress-fill" id="progress-fill" style="width:0%"></div>
     </div>
-    <p class="status-msg" id="upload-detail" style="font-size:13px;"></p>
+    <p class="status-msg" id="upload-detail" style="font-size:13px;margin-top:4px;"></p>
   </div>
 
-  <!-- ======================== SCREEN: DONE ======================== -->
+  <!-- ══════ SCREEN: DONE ══════ -->
   <div class="screen" id="screen-done">
-    <p class="logo">Relevamiento</p>
+    <div class="topbar"><p class="logo">Relevamiento</p></div>
     <div class="done-icon">✓</div>
     <h1 class="center">¡Listo!</h1>
-    <p class="subtitle center" id="done-msg">Fotos guardadas en Drive.</p>
-    <div class="folder-path" id="done-folder"></div>
+    <p class="subtitle center" id="done-msg"></p>
+    <div class="folder-path" id="done-folder" style="display:none;"></div>
     <button class="btn-primary" id="btn-nuevo-depto">Fotografiar otro depto</button>
     <button class="btn-secondary" id="btn-ver-sesion-from-done">Ver sesión completa</button>
   </div>
 
-  <!-- ======================== SCREEN: SESSION ======================== -->
+  <!-- ══════ SCREEN: SESSION ══════ -->
   <div class="screen" id="screen-session">
-    <p class="logo">Sesión actual</p>
+    <div class="topbar">
+      <button class="back-btn" id="btn-back-from-session">←</button>
+      <p class="logo">Sesión</p>
+    </div>
     <h1 id="sesion-titulo">—</h1>
+    <p class="subtitle" id="sesion-total" style="color:var(--text-secondary);"></p>
     <div class="divider"></div>
     <div class="session-list" id="session-list"></div>
     <div class="divider"></div>
-    <p class="subtitle" id="sesion-total"></p>
     <button class="btn-primary" id="btn-agregar-depto">Agregar departamento</button>
-    <button class="btn-secondary" id="btn-nueva-sesion">Nueva sesión</button>
-    <button class="btn-secondary" id="btn-config-from-session">Configuración</button>
+    <button class="btn-secondary" id="btn-config-from-session">Configuración Drive</button>
+    <button class="btn-danger" id="btn-nueva-sesion">Nueva sesión</button>
+  </div>
+
+  <!-- ══════ SCREEN: DEPTO DETAIL ══════ -->
+  <div class="screen" id="screen-depto-detail">
+    <div class="topbar">
+      <button class="back-btn" id="btn-back-from-detail">←</button>
+      <p class="logo">Departamento</p>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <h1 id="detail-title">—</h1>
+      <span class="badge badge-blue" id="detail-count-badge"></span>
+    </div>
+
+    <div id="detail-pending-section" style="display:none;">
+      <p class="field-label">Pendientes de subir a Drive</p>
+      <div id="detail-pending-grid" class="media-grid"></div>
+      <div style="margin-top:8px;">
+        <button class="btn-blue" id="btn-detail-upload-drive">Subir pendientes a Drive</button>
+      </div>
+    </div>
+
+    <div id="detail-saved-section" style="display:none;">
+      <p class="field-label" id="detail-saved-label">En dispositivo</p>
+      <div id="detail-saved-grid" class="media-grid"></div>
+    </div>
+
+    <p class="empty-msg" id="detail-empty" style="display:none;">No hay archivos en este departamento.</p>
+
+    <button class="btn-secondary" id="btn-add-more-to-depto">Agregar más archivos aquí</button>
   </div>
 
 </div>
 
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">×</button>
+  <img id="lightbox-img" src="" style="display:none;" alt="" />
+  <video id="lightbox-video" src="" controls playsinline style="display:none;"></video>
+  <p class="lightbox-name" id="lightbox-name"></p>
+</div>
+
 <script>
-  // ─── State ──────────────────────────────────────────────────────────────────
-  const STORAGE_KEY = 'relevamiento_v2';
-  let state = loadState();
-  let accessToken = null;
-  let currentDepto = '';
-  let selectedFiles = [];
-  let demoMode = false;
+// ─── IndexedDB setup ──────────────────────────────────────────────────────────
+const DB_NAME = 'relevamiento_db', DB_VER = 1;
+let db = null;
 
-  function loadState() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultState();
-    } catch { return defaultState(); }
+function openDB() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, DB_VER);
+    r.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('files')) {
+        const s = d.createObjectStore('files', { keyPath: 'id', autoIncrement: true });
+        s.createIndex('depto', 'depto', { unique: false });
+      }
+    };
+    r.onsuccess = e => { db = e.target.result; res(db); };
+    r.onerror = e => rej(e);
+  });
+}
+
+const dbTx = (mode) => db.transaction('files', mode).objectStore('files');
+
+function dbAdd(rec) {
+  return new Promise((res, rej) => {
+    const r = dbTx('readwrite').add(rec);
+    r.onsuccess = e => res(e.target.result);
+    r.onerror = rej;
+  });
+}
+
+function dbGetByDepto(name) {
+  return new Promise((res, rej) => {
+    const r = dbTx('readonly').index('depto').getAll(name);
+    r.onsuccess = e => res(e.target.result);
+    r.onerror = rej;
+  });
+}
+
+function dbGetAll() {
+  return new Promise((res, rej) => {
+    const r = dbTx('readonly').getAll();
+    r.onsuccess = e => res(e.target.result);
+    r.onerror = rej;
+  });
+}
+
+function dbSetStatus(id, status, driveId) {
+  return new Promise((res, rej) => {
+    const store = dbTx('readwrite');
+    const r = store.get(id);
+    r.onsuccess = e => {
+      const rec = e.target.result;
+      rec.status = status;
+      if (driveId) rec.driveId = driveId;
+      store.put(rec);
+      res();
+    };
+    r.onerror = rej;
+  });
+}
+
+// ─── State ────────────────────────────────────────────────────────────────────
+const PREF_KEY = 'relevamiento_prefs_v2';
+
+function loadPrefs() {
+  try { return JSON.parse(localStorage.getItem(PREF_KEY)) || defaultPrefs(); }
+  catch { return defaultPrefs(); }
+}
+function defaultPrefs() {
+  return { clientId: '', edificio: '', useDrive: false, rootFolderId: null, deptos: [] };
+}
+
+let prefs = loadPrefs();
+let accessToken = null;
+let tokenExpiry = 0;
+let currentDepto = '';
+let pendingFiles = [];
+let sessionFromScreen = 'screen-depto';
+let detailDeptoName = '';
+
+function savePrefs() { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); }
+
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function setProgress(pct, status, detail) {
+  $('progress-fill').style.width = pct + '%';
+  $('upload-status').textContent = status;
+  $('upload-detail').textContent = detail || '';
+}
+
+function blobToDataURL(blob) {
+  return new Promise(res => {
+    const fr = new FileReader();
+    fr.onload = e => res(e.target.result);
+    fr.readAsDataURL(blob);
+  });
+}
+
+function dataURLToBlob(dataUrl) {
+  const [header, b64] = dataUrl.split(',');
+  const mime = header.match(/:(.*?);/)[1];
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+
+// ─── Boot ─────────────────────────────────────────────────────────────────────
+openDB().then(() => {
+  // Handle OAuth redirect
+  const hash = new URLSearchParams(window.location.hash.slice(1));
+  const token = hash.get('access_token');
+  if (token) {
+    accessToken = token;
+    tokenExpiry = Date.now() + parseInt(hash.get('expires_in') || '3600') * 1000;
+    sessionStorage.setItem('rel_tok', accessToken);
+    sessionStorage.setItem('rel_exp', tokenExpiry);
+    window.history.replaceState({}, '', window.location.pathname);
+    prefs.useDrive = true;
+    savePrefs();
+    goToDepto();
+    return;
   }
 
-  function defaultState() {
-    return { clientId: '', edificio: '', rootFolderId: null, deptos: [] };
+  // Restore session token if still valid
+  const st = sessionStorage.getItem('rel_tok');
+  const se = parseInt(sessionStorage.getItem('rel_exp') || '0');
+  if (st && se > Date.now() + 60000) {
+    accessToken = st;
+    tokenExpiry = se;
   }
 
-  function save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  // If already configured, skip auth screen
+  if (prefs.edificio) {
+    goToDepto();
+  } else {
+    show('screen-auth');
   }
+});
 
-  // ─── Helpers ─────────────────────────────────────────────────────────────────
-  const $ = id => document.getElementById(id);
+function goToDepto() {
+  if (!prefs.edificio) prefs.edificio = 'Relevamiento ' + new Date().toLocaleDateString('es-AR');
+  $('depto-screen-logo').textContent = prefs.edificio;
+  show('screen-depto');
+  renderRecents();
+}
 
-  function show(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    $(id).classList.add('active');
-    window.scrollTo(0, 0);
+// ─── Screen: AUTH ─────────────────────────────────────────────────────────────
+$('btn-start-no-drive').onclick = () => {
+  if (!prefs.edificio) prefs.edificio = 'Relevamiento ' + new Date().toLocaleDateString('es-AR');
+  savePrefs();
+  goToDepto();
+};
+
+$('btn-go-config').onclick = () => {
+  $('input-client-id').value = prefs.clientId || '';
+  $('input-edificio').value = prefs.edificio || '';
+  show('screen-config');
+};
+
+// ─── Screen: CONFIG ───────────────────────────────────────────────────────────
+$('btn-back-from-config').onclick = () => show('screen-auth');
+
+$('btn-use-without-drive').onclick = () => {
+  const edif = $('input-edificio').value.trim();
+  if (edif) prefs.edificio = edif;
+  if (!prefs.edificio) prefs.edificio = 'Relevamiento ' + new Date().toLocaleDateString('es-AR');
+  prefs.useDrive = false;
+  savePrefs();
+  goToDepto();
+};
+
+$('btn-save-config').onclick = () => {
+  const cid = $('input-client-id').value.trim();
+  if (!cid) { alert('Ingresá el Client ID.'); return; }
+  prefs.clientId = cid;
+  prefs.edificio = $('input-edificio').value.trim() || ('Relevamiento ' + new Date().toLocaleDateString('es-AR'));
+  prefs.useDrive = true;
+  prefs.rootFolderId = null;
+  savePrefs();
+  doOAuth();
+};
+
+function doOAuth() {
+  const params = new URLSearchParams({
+    client_id: prefs.clientId,
+    redirect_uri: window.location.origin + window.location.pathname,
+    response_type: 'token',
+    scope: 'https://www.googleapis.com/auth/drive.file',
+    prompt: 'select_account'
+  });
+  window.location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + params;
+}
+
+function tokenValid() { return accessToken && tokenExpiry > Date.now() + 30000; }
+
+// ─── Screen: DEPTO ────────────────────────────────────────────────────────────
+$('input-depto').oninput = () => { $('btn-ir-fotos').disabled = !$('input-depto').value.trim(); };
+$('input-depto').onkeydown = e => { if (e.key === 'Enter' && $('input-depto').value.trim()) goToFotos(); };
+$('btn-ir-fotos').onclick = goToFotos;
+$('btn-ver-sesion-from-depto').onclick = () => { sessionFromScreen = 'screen-depto'; renderSession(); };
+
+function goToFotos() {
+  currentDepto = $('input-depto').value.trim();
+  if (!currentDepto) return;
+  $('fotos-badge').textContent = currentDepto;
+  pendingFiles = [];
+  $('pending-grid').innerHTML = '';
+  $('saved-grid').innerHTML = '';
+  $('pending-section').style.display = 'none';
+  $('saved-section').style.display = 'none';
+  $('btn-guardar-local').disabled = true;
+  $('btn-subir-drive').disabled = true;
+  // Show Drive button only if configured
+  $('drive-btn-wrap').style.display = (prefs.useDrive && prefs.clientId) ? 'block' : 'none';
+  $('file-input-photo').value = '';
+  $('file-input-video').value = '';
+  loadSavedForDeptoInFotos(currentDepto);
+  show('screen-fotos');
+}
+
+async function loadSavedForDeptoInFotos(deptoName) {
+  const recs = await dbGetByDepto(deptoName);
+  if (recs.length > 0) {
+    $('saved-section').style.display = 'block';
+    renderMediaGrid($('saved-grid'), recs, false);
   }
+}
 
-  // ─── Boot ─────────────────────────────────────────────────────────────────────
-  (function boot() {
-    // Check OAuth callback
-    const hash = new URLSearchParams(window.location.hash.slice(1));
-    if (hash.get('access_token')) {
-      accessToken = hash.get('access_token');
-      window.history.replaceState({}, '', window.location.pathname);
-      show('screen-depto');
-      renderRecents();
-      return;
-    }
+function renderRecents() {
+  const items = prefs.deptos.slice(-6).reverse();
+  if (items.length === 0) { $('recent-wrap').style.display = 'none'; return; }
+  $('recent-wrap').style.display = 'block';
+  const list = $('recent-list');
+  list.innerHTML = '';
+  items.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'session-item';
+    const badge = d.pendingCount > 0
+      ? `<span class="badge badge-amber">${d.pendingCount} pend.</span>`
+      : `<span class="badge badge-green">✓ ${d.fotos}</span>`;
+    el.innerHTML = `<span class="sname">${d.nombre}</span><span class="smeta">${badge}<span style="color:var(--text-tertiary);font-size:14px;">›</span></span>`;
+    el.onclick = () => {
+      $('input-depto').value = d.nombre;
+      $('btn-ir-fotos').disabled = false;
+      $('input-depto').focus();
+    };
+    list.appendChild(el);
+  });
+}
 
-    if (state.clientId) {
-      // Client ID guardado, ir directo a conectar
-      show('screen-auth');
+// ─── Screen: FOTOS ────────────────────────────────────────────────────────────
+$('btn-back-from-fotos').onclick = () => {
+  $('input-depto').value = '';
+  $('btn-ir-fotos').disabled = true;
+  show('screen-depto');
+  renderRecents();
+};
+
+$('file-input-photo').onchange = e => { addFiles(Array.from(e.target.files)); e.target.value = ''; };
+$('file-input-video').onchange = e => { addFiles(Array.from(e.target.files)); e.target.value = ''; };
+
+function addFiles(files) {
+  pendingFiles = [...pendingFiles, ...files];
+  renderPendingGrid();
+}
+
+function renderPendingGrid() {
+  const grid = $('pending-grid');
+  grid.innerHTML = '';
+  const n = pendingFiles.length;
+  $('pending-label').textContent = `Archivos a guardar (${n})`;
+  $('pending-section').style.display = n > 0 ? 'block' : 'none';
+  $('btn-guardar-local').disabled = n === 0;
+  $('btn-subir-drive').disabled = n === 0;
+
+  pendingFiles.forEach((f, i) => {
+    const isVid = f.type.startsWith('video/');
+    const url = URL.createObjectURL(f);
+    const div = document.createElement('div');
+    div.className = 'media-thumb';
+    if (isVid) {
+      const v = document.createElement('video');
+      v.src = url; v.muted = true; v.playsInline = true;
+      v.onloadedmetadata = () => { v.currentTime = 0.5; };
+      const badge = document.createElement('span');
+      badge.className = 'vid-badge'; badge.textContent = 'VIDEO';
+      div.append(v, badge);
     } else {
-      show('screen-auth');
-    }
-  })();
-
-  // ─── Screen: AUTH ─────────────────────────────────────────────────────────────
-  $('btn-go-config').onclick = () => {
-    $('input-client-id').value = state.clientId || '';
-    $('input-edificio').value = state.edificio || '';
-    show('screen-config');
-  };
-
-  $('btn-demo').onclick = () => {
-    demoMode = true;
-    if (!state.edificio) state.edificio = 'Demo Edificio';
-    show('screen-depto');
-    renderRecents();
-  };
-
-  // ─── Screen: CONFIG ───────────────────────────────────────────────────────────
-  $('btn-back-auth').onclick = () => show('screen-auth');
-
-  $('btn-save-config').onclick = () => {
-    const clientId = $('input-client-id').value.trim();
-    if (!clientId) { alert('Ingresá el Client ID.'); return; }
-    state.clientId = clientId;
-    state.edificio = $('input-edificio').value.trim() || ('Relevamiento ' + new Date().toLocaleDateString('es-AR'));
-    state.rootFolderId = null; // reset carpeta si cambia config
-    save();
-    doOAuth();
-  };
-
-  function doOAuth() {
-    const params = new URLSearchParams({
-      client_id: state.clientId,
-      redirect_uri: window.location.origin + window.location.pathname,
-      response_type: 'token',
-      scope: 'https://www.googleapis.com/auth/drive.file',
-      prompt: 'consent'
-    });
-    window.location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + params;
-  }
-
-  // ─── Screen: DEPTO ────────────────────────────────────────────────────────────
-  $('input-depto').oninput = () => {
-    $('btn-ir-fotos').disabled = !$('input-depto').value.trim();
-  };
-
-  $('input-depto').onkeydown = e => {
-    if (e.key === 'Enter' && $('input-depto').value.trim()) goToFotos();
-  };
-
-  $('btn-ir-fotos').onclick = goToFotos;
-
-  $('btn-ver-sesion-from-depto').onclick = renderSession;
-
-  function goToFotos() {
-    currentDepto = $('input-depto').value.trim();
-    if (!currentDepto) return;
-    $('fotos-badge').textContent = currentDepto;
-    selectedFiles = [];
-    $('upload-count').textContent = 'Tocá para sacar o elegir fotos';
-    $('preview-grid').style.display = 'none';
-    $('preview-grid').innerHTML = '';
-    $('btn-subir').disabled = true;
-    $('file-input').value = '';
-    show('screen-fotos');
-  }
-
-  function renderRecents() {
-    const recents = state.deptos.slice(-5).reverse();
-    if (recents.length === 0) { $('recent-wrap').style.display = 'none'; return; }
-    $('recent-wrap').style.display = 'block';
-    const list = $('recent-list');
-    list.innerHTML = '';
-    recents.forEach(d => {
-      const item = document.createElement('div');
-      item.className = 'session-item';
-      item.innerHTML = `<span class="sname">${d.nombre}</span><span class="scount">${d.fotos} foto${d.fotos !== 1 ? 's' : ''}</span>`;
-      item.onclick = () => {
-        $('input-depto').value = d.nombre;
-        $('btn-ir-fotos').disabled = false;
-        $('input-depto').focus();
-      };
-      list.appendChild(item);
-    });
-  }
-
-  // ─── Screen: FOTOS ────────────────────────────────────────────────────────────
-  const uploadZone = $('upload-zone');
-
-  uploadZone.ondragover = e => { e.preventDefault(); uploadZone.classList.add('drag-over'); };
-  uploadZone.ondragleave = () => uploadZone.classList.remove('drag-over');
-  uploadZone.ondrop = e => {
-    e.preventDefault();
-    uploadZone.classList.remove('drag-over');
-    const dropped = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
-    selectedFiles = [...selectedFiles, ...dropped];
-    renderPreviews();
-  };
-
-  $('file-input').onchange = e => {
-    selectedFiles = [...selectedFiles, ...Array.from(e.target.files)];
-    renderPreviews();
-    e.target.value = '';
-  };
-
-  function renderPreviews() {
-    const grid = $('preview-grid');
-    grid.innerHTML = '';
-    const n = selectedFiles.length;
-    if (n === 0) {
-      $('upload-count').textContent = 'Tocá para sacar o elegir fotos';
-      grid.style.display = 'none';
-      $('btn-subir').disabled = true;
-      return;
-    }
-    $('upload-count').textContent = `${n} foto${n > 1 ? 's' : ''} seleccionada${n > 1 ? 's' : ''}`;
-    grid.style.display = 'grid';
-    $('btn-subir').disabled = false;
-
-    selectedFiles.forEach((f, i) => {
-      const url = URL.createObjectURL(f);
-      const div = document.createElement('div');
-      div.className = 'preview-thumb';
       const img = document.createElement('img');
       img.src = url;
       img.onload = () => URL.revokeObjectURL(url);
-      const btn = document.createElement('button');
-      btn.className = 'rm-btn';
-      btn.textContent = '×';
-      btn.onclick = (e) => {
-        e.stopPropagation();
-        selectedFiles.splice(i, 1);
-        renderPreviews();
-      };
-      div.appendChild(img);
-      div.appendChild(btn);
-      grid.appendChild(div);
-    });
-  }
-
-  $('btn-cambiar-depto').onclick = () => {
-    $('input-depto').value = '';
-    $('btn-ir-fotos').disabled = true;
-    show('screen-depto');
-    renderRecents();
-  };
-
-  $('btn-subir').onclick = async () => {
-    if (demoMode) { await simulateUpload(); return; }
-    if (!accessToken) { alert('Necesitás reconectar Drive. Recargá la página.'); return; }
-    await uploadToDrive();
-  };
-
-  // ─── Drive upload ─────────────────────────────────────────────────────────────
-  async function getOrCreateFolder(name, parentId) {
-    const q = `name='${name.replace(/'/g, "\\'")}' and mimeType='application/vnd.google-apps.folder'${parentId ? ` and '${parentId}' in parents` : ''} and trashed=false`;
-    const res = await fetch(
-      `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name)`,
-      { headers: { Authorization: 'Bearer ' + accessToken } }
-    );
-    const data = await res.json();
-    if (data.files && data.files.length > 0) return data.files[0].id;
-
-    const body = { name, mimeType: 'application/vnd.google-apps.folder' };
-    if (parentId) body.parents = [parentId];
-    const cr = await fetch('https://www.googleapis.com/drive/v3/files', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + accessToken, 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
-    const folder = await cr.json();
-    return folder.id;
-  }
-
-  async function uploadFile(file, folderId) {
-    const meta = { name: sanitizeFilename(file.name), parents: [folderId] };
-    const form = new FormData();
-    form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
-    form.append('file', file);
-    const res = await fetch(
-      'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink',
-      { method: 'POST', headers: { Authorization: 'Bearer ' + accessToken }, body: form }
-    );
-    return res.json();
-  }
-
-  function sanitizeFilename(name) {
-    return name.replace(/[<>:"/\\|?*]/g, '_');
-  }
-
-  async function uploadToDrive() {
-    show('screen-uploading');
-    setProgress(0, 'Conectando con Drive...', '');
-
-    try {
-      if (!state.rootFolderId) {
-        setProgress(5, `Creando carpeta "${state.edificio}"...`, '');
-        state.rootFolderId = await getOrCreateFolder(state.edificio);
-        save();
-      }
-
-      setProgress(15, `Creando carpeta "${currentDepto}"...`, '');
-      const deptoFolderId = await getOrCreateFolder(currentDepto, state.rootFolderId);
-
-      for (let i = 0; i < selectedFiles.length; i++) {
-        const pct = 15 + Math.round(((i) / selectedFiles.length) * 80);
-        setProgress(pct, 'Subiendo fotos...', `Foto ${i + 1} de ${selectedFiles.length}`);
-        await uploadFile(selectedFiles[i], deptoFolderId);
-      }
-
-      setProgress(100, 'Listo.', '');
-      registerDepto(selectedFiles.length, deptoFolderId);
-
-    } catch (err) {
-      console.error(err);
-      $('upload-status').textContent = 'Hubo un error. Intentá de nuevo.';
-      $('upload-detail').textContent = err.message || '';
-      setTimeout(() => show('screen-fotos'), 2500);
+      div.append(img);
     }
-  }
+    const rm = document.createElement('button');
+    rm.className = 'rm-btn'; rm.textContent = '×';
+    rm.onclick = e => { e.stopPropagation(); pendingFiles.splice(i, 1); renderPendingGrid(); };
+    div.append(rm);
+    div.onclick = () => {
+      if (isVid) openLightbox(null, url, f.name);
+      else openLightbox(url, null, f.name);
+    };
+    grid.appendChild(div);
+  });
+}
 
-  async function simulateUpload() {
-    show('screen-uploading');
-    const total = selectedFiles.length || 1;
-    for (let i = 0; i <= total; i++) {
-      const pct = Math.round((i / total) * 100);
-      setProgress(pct,
-        i === 0 ? 'Creando carpeta...' : i === total ? 'Listo.' : 'Subiendo fotos...',
-        i > 0 && i < total ? `Foto ${i} de ${total}` : ''
-      );
-      await sleep(350);
-    }
-    registerDepto(total, null);
-  }
-
-  function setProgress(pct, status, detail) {
-    $('progress-fill').style.width = pct + '%';
-    $('upload-status').textContent = status;
-    $('upload-detail').textContent = detail;
-  }
-
-  function registerDepto(count, folderId) {
-    state.deptos.push({ nombre: currentDepto, fotos: count, folderId, ts: Date.now() });
-    save();
-
-    $('done-msg').textContent = `${count} foto${count !== 1 ? 's' : ''} guardada${count !== 1 ? 's' : ''} en Drive.`;
-    $('done-folder').textContent = `📁 ${state.edificio} / ${currentDepto}`;
-    show('screen-done');
-  }
-
-  // ─── Screen: DONE ─────────────────────────────────────────────────────────────
-  $('btn-nuevo-depto').onclick = () => {
-    $('input-depto').value = '';
-    $('btn-ir-fotos').disabled = true;
-    selectedFiles = [];
-    show('screen-depto');
-    renderRecents();
-  };
-
-  $('btn-ver-sesion-from-done').onclick = renderSession;
-
-  // ─── Screen: SESSION ──────────────────────────────────────────────────────────
-  $('btn-agregar-depto').onclick = () => {
-    $('input-depto').value = '';
-    $('btn-ir-fotos').disabled = true;
-    show('screen-depto');
-    renderRecents();
-  };
-
-  $('btn-ver-sesion-from-depto').onclick = renderSession;
-
-  $('btn-nueva-sesion').onclick = () => {
-    if (!confirm('¿Empezar nueva sesión? Se borran los deptos registrados en este dispositivo (las fotos en Drive no se tocan).')) return;
-    state.deptos = [];
-    state.rootFolderId = null;
-    state.edificio = 'Relevamiento ' + new Date().toLocaleDateString('es-AR');
-    save();
-    renderSession();
-  };
-
-  $('btn-config-from-session').onclick = () => {
-    $('input-client-id').value = state.clientId || '';
-    $('input-edificio').value = state.edificio || '';
-    show('screen-config');
-  };
-
-  function renderSession() {
-    $('sesion-titulo').textContent = state.edificio || 'Sin nombre';
-    const list = $('session-list');
-    list.innerHTML = '';
-    const total = state.deptos.reduce((a, d) => a + d.fotos, 0);
-    $('sesion-total').textContent =
-      `${state.deptos.length} depto${state.deptos.length !== 1 ? 's' : ''} · ${total} foto${total !== 1 ? 's' : ''} en total`;
-
-    if (state.deptos.length === 0) {
-      list.innerHTML = '<p style="font-size:14px;color:var(--text-tertiary);">Todavía no hay deptos en esta sesión.</p>';
+function renderMediaGrid(container, records, showRm) {
+  container.innerHTML = '';
+  records.forEach(rec => {
+    const isVid = rec.mediaType === 'video';
+    const div = document.createElement('div');
+    div.className = 'media-thumb';
+    if (isVid) {
+      const v = document.createElement('video');
+      v.src = rec.dataUrl; v.muted = true; v.playsInline = true;
+      v.onloadedmetadata = () => { v.currentTime = 0.5; };
+      const badge = document.createElement('span');
+      badge.className = 'vid-badge'; badge.textContent = 'VIDEO';
+      div.append(v, badge);
     } else {
-      [...state.deptos].reverse().forEach(d => {
-        const item = document.createElement('div');
-        item.className = 'session-item';
-        item.innerHTML = `<span class="sname">${d.nombre}</span><span class="scount">${d.fotos} foto${d.fotos !== 1 ? 's' : ''}</span>`;
-        list.appendChild(item);
-      });
+      const img = document.createElement('img');
+      img.src = rec.dataUrl;
+      div.append(img);
     }
-    show('screen-session');
+    div.onclick = () => {
+      if (isVid) openLightbox(null, rec.dataUrl, rec.name);
+      else openLightbox(rec.dataUrl, null, rec.name);
+    };
+    container.appendChild(div);
+  });
+}
+
+$('btn-cambiar-depto').onclick = () => {
+  $('input-depto').value = '';
+  $('btn-ir-fotos').disabled = true;
+  show('screen-depto');
+  renderRecents();
+};
+
+$('btn-guardar-local').onclick = () => saveFlow(false);
+$('btn-subir-drive').onclick = () => {
+  if (!tokenValid()) { doOAuth(); return; }
+  saveFlow(true);
+};
+
+async function saveFlow(withDrive) {
+  if (pendingFiles.length === 0) return;
+  show('screen-uploading');
+  $('uploading-title').textContent = withDrive ? 'Guardando y subiendo...' : 'Guardando...';
+  setProgress(0, 'Guardando en dispositivo...', '');
+
+  const saved = [];
+  for (let i = 0; i < pendingFiles.length; i++) {
+    const f = pendingFiles[i];
+    const pct = Math.round(((i) / pendingFiles.length) * (withDrive ? 40 : 90));
+    setProgress(pct, 'Guardando en dispositivo...', `Archivo ${i + 1} de ${pendingFiles.length}`);
+    const dataUrl = await blobToDataURL(f);
+    const rec = {
+      depto: currentDepto,
+      name: f.name,
+      mediaType: f.type.startsWith('video/') ? 'video' : 'image',
+      mimeType: f.type,
+      dataUrl,
+      status: 'local',
+      ts: Date.now()
+    };
+    const id = await dbAdd(rec);
+    rec.id = id;
+    saved.push(rec);
   }
 
-  // ─── Utils ────────────────────────────────────────────────────────────────────
-  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+  registerDepto(currentDepto, saved.length, !withDrive);
+  pendingFiles = [];
+
+  if (withDrive) {
+    await driveUploadFlow(saved);
+  } else {
+    setProgress(100, 'Guardado en dispositivo ✓', '');
+    showDone(saved.length, false);
+  }
+}
+
+async function driveUploadFlow(records) {
+  setProgress(42, 'Conectando con Drive...', '');
+  try {
+    if (!prefs.rootFolderId) {
+      setProgress(46, `Creando carpeta "${prefs.edificio}"...`, '');
+      prefs.rootFolderId = await driveCreateFolder(prefs.edificio, null);
+      savePrefs();
+    }
+    setProgress(50, `Carpeta "${currentDepto}"...`, '');
+    const deptoId = await driveGetOrCreate(currentDepto, prefs.rootFolderId);
+
+    for (let i = 0; i < records.length; i++) {
+      const pct = 50 + Math.round(((i) / records.length) * 46);
+      setProgress(pct, 'Subiendo a Drive...', `Archivo ${i + 1} de ${records.length}`);
+      const blob = dataURLToBlob(records[i].dataUrl);
+      const res = await driveUpload(records[i].name, blob, records[i].mimeType, deptoId);
+      await dbSetStatus(records[i].id, 'uploaded', res.id);
+    }
+
+    markDeptoUploaded(currentDepto, records.length);
+    setProgress(100, 'Todo guardado y subido ✓', '');
+    showDone(records.length, true);
+  } catch (err) {
+    console.error(err);
+    setProgress(100, 'Guardado en dispositivo ✓ — Drive falló', err.message || '');
+    setTimeout(() => showDone(records.length, false), 1800);
+  }
+}
+
+function showDone(count, withDrive) {
+  const s = count !== 1 ? 's' : '';
+  $('done-msg').textContent = withDrive
+    ? `${count} archivo${s} guardado${s} en el dispositivo y en Drive.`
+    : `${count} archivo${s} guardado${s} en el dispositivo.`;
+  if (withDrive) {
+    $('done-folder').textContent = `📁 ${prefs.edificio} / ${currentDepto}`;
+    $('done-folder').style.display = 'block';
+  } else {
+    $('done-folder').style.display = 'none';
+  }
+  show('screen-done');
+}
+
+// ─── Drive API helpers ────────────────────────────────────────────────────────
+async function driveCreateFolder(name, parentId) {
+  const body = { name, mimeType: 'application/vnd.google-apps.folder' };
+  if (parentId) body.parents = [parentId];
+  const r = await fetch('https://www.googleapis.com/drive/v3/files', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + accessToken, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const d = await r.json();
+  if (d.error) throw new Error(d.error.message);
+  return d.id;
+}
+
+async function driveGetOrCreate(name, parentId) {
+  const q = `name='${name.replace(/'/g, "\\'")}' and mimeType='application/vnd.google-apps.folder' and '${parentId}' in parents and trashed=false`;
+  const r = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id)`, {
+    headers: { Authorization: 'Bearer ' + accessToken }
+  });
+  const d = await r.json();
+  if (d.files && d.files.length) return d.files[0].id;
+  return driveCreateFolder(name, parentId);
+}
+
+async function driveUpload(name, blob, mimeType, folderId) {
+  const form = new FormData();
+  form.append('metadata', new Blob([JSON.stringify({ name, parents: [folderId] })], { type: 'application/json' }));
+  form.append('file', blob);
+  const r = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + accessToken },
+    body: form
+  });
+  const d = await r.json();
+  if (d.error) throw new Error(d.error.message);
+  return d;
+}
+
+// ─── Prefs depto tracking ─────────────────────────────────────────────────────
+function registerDepto(nombre, count, hasPending) {
+  let d = prefs.deptos.find(x => x.nombre === nombre);
+  if (d) {
+    d.fotos = (d.fotos || 0) + count;
+    d.pendingCount = hasPending ? (d.pendingCount || 0) + count : d.pendingCount || 0;
+  } else {
+    prefs.deptos.push({ nombre, fotos: count, pendingCount: hasPending ? count : 0 });
+  }
+  savePrefs();
+}
+
+function markDeptoUploaded(nombre, count) {
+  const d = prefs.deptos.find(x => x.nombre === nombre);
+  if (d) d.pendingCount = Math.max(0, (d.pendingCount || 0) - count);
+  savePrefs();
+}
+
+// ─── Screen: DONE ─────────────────────────────────────────────────────────────
+$('btn-nuevo-depto').onclick = () => {
+  $('input-depto').value = '';
+  $('btn-ir-fotos').disabled = true;
+  pendingFiles = [];
+  show('screen-depto');
+  renderRecents();
+};
+$('btn-ver-sesion-from-done').onclick = () => { sessionFromScreen = 'screen-done'; renderSession(); };
+
+// ─── Screen: SESSION ──────────────────────────────────────────────────────────
+$('btn-back-from-session').onclick = () => show(sessionFromScreen);
+$('btn-agregar-depto').onclick = () => { $('input-depto').value = ''; $('btn-ir-fotos').disabled = true; show('screen-depto'); renderRecents(); };
+$('btn-config-from-session').onclick = () => { $('input-client-id').value = prefs.clientId || ''; $('input-edificio').value = prefs.edificio || ''; show('screen-config'); };
+$('btn-nueva-sesion').onclick = () => {
+  if (!confirm('¿Nueva sesión? Los archivos en el dispositivo y en Drive no se borran.')) return;
+  prefs.deptos = [];
+  prefs.rootFolderId = null;
+  prefs.edificio = 'Relevamiento ' + new Date().toLocaleDateString('es-AR');
+  savePrefs();
+  renderSession();
+};
+
+async function renderSession() {
+  $('sesion-titulo').textContent = prefs.edificio || 'Sin nombre';
+  const all = await dbGetAll();
+  const byDepto = {};
+  all.forEach(r => {
+    if (!byDepto[r.depto]) byDepto[r.depto] = { total: 0, pending: 0 };
+    byDepto[r.depto].total++;
+    if (r.status === 'local') byDepto[r.depto].pending++;
+  });
+
+  const deptos = Object.keys(byDepto);
+  const totalFiles = Object.values(byDepto).reduce((a, v) => a + v.total, 0);
+  $('sesion-total').textContent = `${deptos.length} depto${deptos.length !== 1 ? 's' : ''} · ${totalFiles} archivo${totalFiles !== 1 ? 's' : ''} guardados`;
+
+  const list = $('session-list');
+  list.innerHTML = '';
+
+  if (deptos.length === 0) {
+    list.innerHTML = '<p class="empty-msg">Todavía no hay deptos en esta sesión.</p>';
+  } else {
+    deptos.reverse().forEach(nombre => {
+      const counts = byDepto[nombre];
+      const el = document.createElement('div');
+      el.className = 'session-item';
+      let badge = '';
+      if (prefs.useDrive && prefs.clientId) {
+        badge = counts.pending > 0
+          ? `<span class="badge badge-amber">${counts.pending} pend.</span>`
+          : `<span class="badge badge-green">✓ Drive</span>`;
+      } else {
+        badge = `<span class="badge badge-blue">${counts.total} arch.</span>`;
+      }
+      el.innerHTML = `<span class="sname">${nombre}</span><span class="smeta">${badge}<span style="color:var(--text-tertiary);font-size:14px;margin-left:2px;">›</span></span>`;
+      el.onclick = () => openDeptoDetail(nombre, counts);
+      list.appendChild(el);
+    });
+  }
+
+  show('screen-session');
+}
+
+// ─── Screen: DEPTO DETAIL ─────────────────────────────────────────────────────
+$('btn-back-from-detail').onclick = renderSession;
+$('btn-add-more-to-depto').onclick = () => {
+  $('input-depto').value = detailDeptoName;
+  $('btn-ir-fotos').disabled = false;
+  goToFotos();
+};
+$('btn-detail-upload-drive').onclick = async () => {
+  if (!tokenValid()) { doOAuth(); return; }
+  const recs = await dbGetByDepto(detailDeptoName);
+  const pending = recs.filter(r => r.status === 'local');
+  if (!pending.length) return;
+  currentDepto = detailDeptoName;
+  await driveUploadFlow(pending);
+};
+
+async function openDeptoDetail(nombre, counts) {
+  detailDeptoName = nombre;
+  $('detail-title').textContent = nombre;
+  $('detail-count-badge').textContent = `${counts.total} arch.`;
+
+  const recs = await dbGetByDepto(nombre);
+  const pending = recs.filter(r => r.status === 'local');
+  const uploaded = recs.filter(r => r.status === 'uploaded');
+
+  // Pending section (only shown if Drive configured)
+  if (pending.length > 0 && prefs.useDrive && prefs.clientId) {
+    $('detail-pending-section').style.display = 'block';
+    renderMediaGrid($('detail-pending-grid'), pending, false);
+  } else {
+    $('detail-pending-section').style.display = 'none';
+  }
+
+  // Saved section
+  const toShow = (prefs.useDrive && prefs.clientId) ? uploaded : recs;
+  $('detail-saved-label').textContent = (prefs.useDrive && prefs.clientId) ? 'Subidos a Drive' : 'En dispositivo';
+  if (toShow.length > 0) {
+    $('detail-saved-section').style.display = 'block';
+    renderMediaGrid($('detail-saved-grid'), toShow, false);
+  } else {
+    $('detail-saved-section').style.display = 'none';
+  }
+
+  $('detail-empty').style.display = recs.length === 0 ? 'block' : 'none';
+  show('screen-depto-detail');
+}
+
+// ─── Lightbox ────────────────────────────────────────────────────────────────
+function openLightbox(imgSrc, videoSrc, name) {
+  const img = $('lightbox-img'), vid = $('lightbox-video');
+  img.style.display = imgSrc ? 'block' : 'none';
+  vid.style.display = videoSrc ? 'block' : 'none';
+  if (imgSrc) img.src = imgSrc;
+  if (videoSrc) { vid.src = videoSrc; vid.load(); }
+  $('lightbox-name').textContent = name || '';
+  $('lightbox').classList.add('open');
+}
+
+function closeLightbox() {
+  $('lightbox').classList.remove('open');
+  $('lightbox-video').pause();
+  $('lightbox-img').src = '';
+  $('lightbox-video').src = '';
+}
+
+$('lightbox-close').onclick = closeLightbox;
+$('lightbox').onclick = e => { if (e.target === $('lightbox')) closeLightbox(); };
+document.onkeydown = e => { if (e.key === 'Escape') closeLightbox(); };
 </script>
 </body>
 </html>
