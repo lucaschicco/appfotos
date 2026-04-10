@@ -1,914 +1,863 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Relevamiento fotográfico</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Relevamiento</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet"/>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #ffffff;
-      --bg-secondary: #f5f5f3;
-      --bg-tertiary: #ebebea;
-      --text: #1a1a1a;
-      --text-secondary: #6b6b6b;
-      --text-tertiary: #aaaaaa;
-      --border: rgba(0,0,0,0.12);
-      --border-strong: rgba(0,0,0,0.22);
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --blue: #378ADD;
-      --blue-bg: #E6F1FB;
-      --blue-text: #0C447C;
-      --green-bg: #EAF3DE;
-      --green-text: #3B6D11;
-      --amber-bg: #FAEEDA;
-      --amber-text: #854F0B;
-      --red-bg: #FCEBEB;
-      --red-text: #A32D2D;
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#fff;--bg2:#f5f5f3;--bg3:#ebebea;
+      --tx:#1a1a1a;--tx2:#6b6b6b;--tx3:#aaa;
+      --br:rgba(0,0,0,.12);--br2:rgba(0,0,0,.22);
+      --r:8px;--rl:12px;
+      --blue:#378ADD;--bluebg:#E6F1FB;--bluetx:#0C447C;
+      --greenbg:#EAF3DE;--greentx:#3B6D11;
+      --amberbg:#FAEEDA;--ambertx:#854F0B;
+      --redbg:#FCEBEB;--redtx:#A32D2D;
     }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1c1c1a; --bg-secondary: #2a2a28; --bg-tertiary: #333330;
-        --text: #f0ede8; --text-secondary: #a0a09a; --text-tertiary: #606060;
-        --border: rgba(255,255,255,0.1); --border-strong: rgba(255,255,255,0.2);
-        --blue-bg: #042C53; --blue-text: #B5D4F4;
-        --green-bg: #173404; --green-text: #C0DD97;
-        --amber-bg: #412402; --amber-text: #FAC775;
-        --red-bg: #501313; --red-text: #F7C1C1;
+    @media(prefers-color-scheme:dark){
+      :root{
+        --bg:#1c1c1a;--bg2:#2a2a28;--bg3:#333330;
+        --tx:#f0ede8;--tx2:#a0a09a;--tx3:#606060;
+        --br:rgba(255,255,255,.1);--br2:rgba(255,255,255,.2);
+        --bluebg:#042C53;--bluetx:#B5D4F4;
+        --greenbg:#173404;--greentx:#C0DD97;
+        --amberbg:#412402;--ambertx:#FAC775;
+        --redbg:#501313;--redtx:#F7C1C1;
       }
     }
-
-    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; }
-    .wrap { width: 100%; max-width: 480px; padding: 1.5rem 1.25rem 3rem; }
-
-    .screen { display: none; flex-direction: column; gap: 1rem; animation: fi 0.18s ease; }
-    .screen.active { display: flex; }
-    @keyframes fi { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
-
-    .topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 0.25rem; }
-    .back-btn { background: none; border: none; color: var(--text-secondary); font-size: 20px; cursor: pointer; padding: 0 4px 0 0; line-height: 1; flex-shrink: 0; }
-    .logo { font-size: 11px; font-weight: 500; color: var(--text-tertiary); letter-spacing: 0.08em; text-transform: uppercase; }
-
-    h1 { font-size: 24px; font-weight: 500; color: var(--text); line-height: 1.25; }
-    .subtitle { font-size: 15px; color: var(--text-secondary); line-height: 1.6; }
-    .field-label { font-size: 11px; font-weight: 500; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
-
-    input[type="text"] {
-      width: 100%; font-size: 18px; font-family: 'DM Sans', sans-serif;
-      padding: 14px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-lg);
-      background: var(--bg); color: var(--text); outline: none; transition: border-color 0.15s; -webkit-appearance: none;
-    }
-    input[type="text"]:focus { border-color: var(--blue); }
-
-    .btn-primary { width: 100%; padding: 17px; font-size: 16px; font-weight: 500; font-family: 'DM Sans', sans-serif; background: var(--text); color: var(--bg); border: none; border-radius: var(--radius-lg); cursor: pointer; transition: opacity 0.15s; -webkit-appearance: none; }
-    .btn-primary:hover { opacity: 0.82; }
-    .btn-primary:disabled { opacity: 0.28; cursor: not-allowed; }
-
-    .btn-blue { width: 100%; padding: 17px; font-size: 16px; font-weight: 500; font-family: 'DM Sans', sans-serif; background: var(--blue); color: #fff; border: none; border-radius: var(--radius-lg); cursor: pointer; transition: opacity 0.15s; -webkit-appearance: none; }
-    .btn-blue:hover { opacity: 0.88; }
-    .btn-blue:disabled { opacity: 0.28; cursor: not-allowed; }
-
-    .btn-secondary { width: 100%; padding: 15px; font-size: 15px; font-family: 'DM Sans', sans-serif; font-weight: 500; background: transparent; color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); cursor: pointer; transition: background 0.15s; -webkit-appearance: none; }
-    .btn-secondary:hover { background: var(--bg-secondary); }
-
-    .btn-danger { width: 100%; padding: 15px; font-size: 15px; font-family: 'DM Sans', sans-serif; font-weight: 500; background: transparent; color: var(--red-text); border: 1px solid var(--red-text); border-radius: var(--radius-lg); cursor: pointer; transition: background 0.15s; -webkit-appearance: none; }
-    .btn-danger:hover { background: var(--red-bg); }
-
-    .info-box { background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 10px; }
-    .info-row { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
-    .dot-ok { background: #639922; }
-    .dot-warn { background: #BA7517; }
-
-    /* Project list */
-    .project-list { display: flex; flex-direction: column; gap: 8px; }
-    .project-card {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 16px; background: var(--bg-secondary);
-      border-radius: var(--radius-lg); cursor: pointer; gap: 10px;
-      border: 1.5px solid transparent; transition: border-color 0.15s, background 0.15s;
-    }
-    .project-card:hover { border-color: var(--border-strong); }
-    .project-card.active-proj { border-color: var(--blue); }
-    .project-card .pname { font-size: 15px; font-weight: 500; color: var(--text); }
-    .project-card .pmeta { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-    .project-card .parrow { color: var(--text-tertiary); font-size: 16px; flex-shrink: 0; }
-
-    .upload-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .upload-zone-sm {
-      border: 2px dashed var(--border-strong); border-radius: var(--radius-lg);
-      padding: 1.2rem 0.5rem; text-align: center; cursor: pointer;
-      transition: border-color 0.15s, background 0.15s; position: relative;
-      min-height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-    }
-    .upload-zone-sm:hover { border-color: var(--blue); background: var(--blue-bg); }
-    .upload-zone-sm input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; font-size: 0; }
-    .uz-icon { font-size: 22px; }
-    .uz-label { font-size: 13px; font-weight: 500; color: var(--text); }
-    .uz-hint { font-size: 11px; color: var(--text-tertiary); }
-
-    .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .media-thumb { aspect-ratio: 1; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-secondary); position: relative; cursor: pointer; }
-    .media-thumb img, .media-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .rm-btn { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; background: rgba(0,0,0,0.6); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 11px; color: white; border: none; }
-    .vid-badge { position: absolute; bottom: 4px; left: 4px; background: rgba(0,0,0,0.6); color: white; font-size: 9px; font-weight: 500; padding: 2px 5px; border-radius: 4px; }
-
-    .badge { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: var(--radius-md); display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .badge-blue { background: var(--blue-bg); color: var(--blue-text); }
-    .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
-    .badge-green { background: var(--green-bg); color: var(--green-text); }
-
-    .progress-wrap { background: var(--bg-secondary); border-radius: 99px; height: 6px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--blue); border-radius: 99px; transition: width 0.25s ease; }
-    .status-msg { font-size: 14px; color: var(--text-secondary); text-align: center; }
-
-    .done-icon { width: 58px; height: 58px; border-radius: 50%; background: var(--green-bg); color: var(--green-text); display: flex; align-items: center; justify-content: center; margin: 0 auto; font-size: 26px; }
-    .folder-path { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 12px 14px; font-size: 13px; font-family: 'DM Mono', monospace; color: var(--text-secondary); word-break: break-all; line-height: 1.5; }
-
-    .session-list { display: flex; flex-direction: column; gap: 6px; }
-    .session-item { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; background: var(--bg-secondary); border-radius: var(--radius-md); cursor: pointer; gap: 8px; transition: background 0.12s; }
-    .session-item:hover { background: var(--bg-tertiary); }
-    .sname { font-size: 15px; font-weight: 500; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .smeta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-    .divider { height: 1px; background: var(--border); margin: 0.25rem 0; }
-    .alert { background: var(--amber-bg); color: var(--amber-text); font-size: 13px; padding: 10px 14px; border-radius: var(--radius-md); line-height: 1.6; }
-    .empty-msg { font-size: 14px; color: var(--text-tertiary); padding: 0.5rem 0; }
-
-    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 999; align-items: center; justify-content: center; flex-direction: column; gap: 12px; }
-    .lightbox.open { display: flex; }
-    .lightbox img, .lightbox video { max-width: 92vw; max-height: 80vh; border-radius: var(--radius-md); object-fit: contain; }
-    .lightbox-close { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.15); border: none; color: white; font-size: 22px; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .lightbox-name { color: rgba(255,255,255,0.5); font-size: 13px; }
-    .center { text-align: center; }
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;justify-content:center}
+    .wrap{width:100%;max-width:480px;padding:1.5rem 1.25rem 4rem}
+    .screen{display:none;flex-direction:column;gap:1rem}
+    .screen.active{display:flex;animation:fi .18s ease}
+    @keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .topbar{display:flex;align-items:center;gap:10px;margin-bottom:.15rem}
+    .back-btn{background:none;border:none;color:var(--tx2);font-size:20px;cursor:pointer;padding:0 6px 0 0;line-height:1;flex-shrink:0}
+    .logo{font-size:11px;font-weight:500;color:var(--tx3);letter-spacing:.08em;text-transform:uppercase}
+    h1{font-size:24px;font-weight:500;line-height:1.25}
+    .sub{font-size:15px;color:var(--tx2);line-height:1.6}
+    .lbl{font-size:11px;font-weight:500;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+    input[type=text]{width:100%;font-size:18px;font-family:'DM Sans',sans-serif;padding:14px 16px;border:1.5px solid var(--br);border-radius:var(--rl);background:var(--bg);color:var(--tx);outline:none;transition:border-color .15s;-webkit-appearance:none}
+    input[type=text]:focus{border-color:var(--blue)}
+    .btn{width:100%;padding:16px;font-size:16px;font-weight:500;font-family:'DM Sans',sans-serif;border:none;border-radius:var(--rl);cursor:pointer;transition:opacity .15s;-webkit-appearance:none}
+    .btn:disabled{opacity:.28;cursor:not-allowed}
+    .btn-dark{background:var(--tx);color:var(--bg)}
+    .btn-dark:hover{opacity:.82}
+    .btn-blue{background:var(--blue);color:#fff}
+    .btn-blue:hover{opacity:.88}
+    .btn-out{background:transparent;color:var(--tx);border:1px solid var(--br2)}
+    .btn-out:hover{background:var(--bg2)}
+    .btn-red{background:transparent;color:var(--redtx);border:1px solid var(--redtx)}
+    .btn-red:hover{background:var(--redbg)}
+    .infobox{background:var(--bg2);border-radius:var(--rl);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:9px}
+    .inforow{display:flex;align-items:flex-start;gap:9px;font-size:14px;color:var(--tx2);line-height:1.5}
+    .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+    .dot-g{background:#639922}.dot-a{background:#BA7517}
+    .alert{background:var(--amberbg);color:var(--ambertx);font-size:13px;padding:10px 14px;border-radius:var(--r);line-height:1.6}
+    /* cards */
+    .card-list{display:flex;flex-direction:column;gap:7px}
+    .card{display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--bg2);border-radius:var(--rl);cursor:pointer;border:1.5px solid transparent;transition:border-color .15s}
+    .card:hover{border-color:var(--br2)}
+    .card.sel{border-color:var(--blue)}
+    .card-body{flex:1;min-width:0}
+    .card-name{font-size:15px;font-weight:500;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .card-meta{font-size:12px;color:var(--tx2);margin-top:2px}
+    .card-arrow{color:var(--tx3);font-size:16px;flex-shrink:0}
+    /* upload zones */
+    .uzrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .uz{border:2px dashed var(--br2);border-radius:var(--rl);padding:1.1rem .5rem;text-align:center;cursor:pointer;position:relative;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:border-color .15s,background .15s}
+    .uz:hover{border-color:var(--blue);background:var(--bluebg)}
+    .uz input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;font-size:0}
+    .uz-icon{font-size:22px}
+    .uz-lbl{font-size:13px;font-weight:500;color:var(--tx)}
+    .uz-hint{font-size:11px;color:var(--tx3)}
+    /* media grid */
+    .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .mthumb{aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:var(--bg2);position:relative;cursor:pointer}
+    .mthumb img,.mthumb video{width:100%;height:100%;object-fit:cover;display:block}
+    .rm-btn{position:absolute;top:4px;right:4px;width:22px;height:22px;background:rgba(0,0,0,.65);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:#fff;border:none;flex-shrink:0}
+    .vbadge{position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;font-weight:500;padding:2px 5px;border-radius:4px}
+    /* badges */
+    .bdg{font-size:12px;font-weight:500;padding:4px 10px;border-radius:var(--r);display:inline-flex;align-items:center;flex-shrink:0}
+    .bdg-blue{background:var(--bluebg);color:var(--bluetx)}
+    .bdg-amber{background:var(--amberbg);color:var(--ambertx)}
+    .bdg-green{background:var(--greenbg);color:var(--greentx)}
+    /* progress */
+    .prog-wrap{background:var(--bg2);border-radius:99px;height:6px;overflow:hidden}
+    .prog-fill{height:100%;background:var(--blue);border-radius:99px;transition:width .25s ease}
+    .smsg{font-size:14px;color:var(--tx2);text-align:center}
+    /* done */
+    .done-icon{width:58px;height:58px;border-radius:50%;background:var(--greenbg);color:var(--greentx);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:26px}
+    .fpath{background:var(--bg2);border-radius:var(--r);padding:12px 14px;font-size:13px;font-family:'DM Mono',monospace;color:var(--tx2);word-break:break-all;line-height:1.5}
+    .divider{height:1px;background:var(--br);margin:.2rem 0}
+    .empty{font-size:14px;color:var(--tx3);padding:.4rem 0}
+    /* lightbox */
+    .lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+    .lb.open{display:flex}
+    .lb img,.lb video{max-width:92vw;max-height:80vh;border-radius:var(--r);object-fit:contain}
+    .lb-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:22px;width:38px;height:38px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .lb-name{color:rgba(255,255,255,.5);font-size:13px}
+    .center{text-align:center}
+    .success-bar{font-size:13px;color:var(--greentx);background:var(--greenbg);padding:8px 12px;border-radius:var(--r)}
   </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- ══════ SCREEN: HOME (lista de proyectos) ══════ -->
-  <div class="screen active" id="screen-home">
-    <div class="topbar"><p class="logo">Relevamiento</p></div>
-    <h1>Proyectos</h1>
-    <p class="subtitle">Cada proyecto es un edificio o relevamiento. Se guardan permanentemente en este dispositivo.</p>
-    <div id="project-list" class="project-list"></div>
-    <button class="btn-primary" id="btn-new-project">Nuevo proyecto</button>
-    <button class="btn-secondary" id="btn-home-config">Configurar Google Drive</button>
-  </div>
-
-  <!-- ══════ SCREEN: NEW PROJECT ══════ -->
-  <div class="screen" id="screen-new-project">
-    <div class="topbar">
-      <button class="back-btn" id="btn-back-from-new-project">←</button>
-      <p class="logo">Nuevo proyecto</p>
-    </div>
-    <h1>Crear proyecto</h1>
-    <div>
-      <p class="field-label">Nombre del edificio o relevamiento</p>
-      <input type="text" id="input-new-project-name" placeholder="Ej: Edificio Palermo, Planta industrial" autocomplete="off" />
-    </div>
-    <button class="btn-primary" id="btn-create-project" disabled>Crear proyecto</button>
-  </div>
-
-  <!-- ══════ SCREEN: CONFIG ══════ -->
-  <div class="screen" id="screen-config">
-    <div class="topbar">
-      <button class="back-btn" id="btn-back-from-config">←</button>
-      <p class="logo">Configuración</p>
-    </div>
-    <h1>Google Drive</h1>
-    <div class="alert">
-      <strong>Cómo obtener el Client ID (gratis):</strong><br>
-      1. console.cloud.google.com → Nuevo proyecto<br>
-      2. Biblioteca → Drive API → Habilitar<br>
-      3. Credenciales → Crear → OAuth → Aplicación web<br>
-      4. Orígenes autorizados JS: la URL de este archivo<br>
-      5. Copiá el Client ID y pegalo abajo
-    </div>
-    <div>
-      <p class="field-label">Google OAuth Client ID</p>
-      <input type="text" id="input-client-id" placeholder="123456789.apps.googleusercontent.com" autocomplete="off" />
-    </div>
-    <button class="btn-primary" id="btn-save-config">Guardar y conectar</button>
-    <button class="btn-secondary" id="btn-skip-config">Usar sin Drive</button>
-    <div id="config-status" style="font-size:13px; color:var(--text-secondary); text-align:center; display:none;"></div>
-  </div>
-
-  <!-- ══════ SCREEN: DEPTO ══════ -->
-  <div class="screen" id="screen-depto">
-    <div class="topbar">
-      <button class="back-btn" id="btn-back-from-depto">←</button>
-      <p class="logo" id="depto-logo">Proyecto</p>
-    </div>
-    <h1>¿Qué departamento?</h1>
-    <div>
-      <p class="field-label">Número o nombre del depto</p>
-      <input type="text" id="input-depto" placeholder="Ej: 3B, PB Local 2, Terraza" autocomplete="off" />
-    </div>
-    <div id="recent-wrap" style="display:none;">
-      <p class="field-label">Deptos de este proyecto — tocá para ir</p>
-      <div id="recent-list" class="session-list"></div>
-    </div>
-    <button class="btn-primary" id="btn-ir-fotos" disabled>Ir a fotos</button>
-    <button class="btn-secondary" id="btn-ver-sesion-from-depto">Ver todos los deptos</button>
-  </div>
-
-  <!-- ══════ SCREEN: FOTOS ══════ -->
-  <div class="screen" id="screen-fotos">
-    <div class="topbar">
-      <button class="back-btn" id="btn-back-from-fotos">←</button>
-      <p class="logo">Fotos</p>
-      <span class="badge badge-blue" id="fotos-badge">—</span>
-    </div>
-    <h1>Agregar archivos</h1>
-    <div class="upload-row">
-      <div class="upload-zone-sm">
-        <input type="file" id="file-input-photo" accept="image/*" multiple capture="environment" />
-        <div class="uz-icon">📷</div>
-        <p class="uz-label">Fotos</p>
-        <p class="uz-hint">JPG, PNG, HEIC</p>
-      </div>
-      <div class="upload-zone-sm">
-        <input type="file" id="file-input-video" accept="video/*" multiple capture="environment" />
-        <div class="uz-icon">🎥</div>
-        <p class="uz-label">Videos</p>
-        <p class="uz-hint">MP4, MOV</p>
-      </div>
-    </div>
-    <div id="pending-section" style="display:none;">
-      <p class="field-label" id="pending-label">Archivos a guardar</p>
-      <div id="pending-grid" class="media-grid"></div>
-    </div>
-    <div id="saved-section" style="display:none;">
-      <p class="field-label">Ya guardados en este depto</p>
-      <div id="saved-grid" class="media-grid"></div>
-    </div>
-    <button class="btn-primary" id="btn-guardar-local" disabled>Guardar en dispositivo</button>
-    <div id="drive-btn-wrap" style="display:none;">
-      <button class="btn-blue" id="btn-subir-drive" disabled>Guardar en dispositivo + subir a Drive</button>
-    </div>
-    <button class="btn-secondary" id="btn-cambiar-depto">Cambiar departamento</button>
-  </div>
-
-  <!-- ══════ SCREEN: UPLOADING ══════ -->
-  <div class="screen" id="screen-uploading">
-    <div class="topbar"><p class="logo">Relevamiento</p></div>
-    <h1 id="uploading-title">Guardando...</h1>
-    <p class="status-msg" id="upload-status">Preparando...</p>
-    <div class="progress-wrap"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
-    <p class="status-msg" id="upload-detail" style="font-size:13px;margin-top:4px;"></p>
-  </div>
-
-  <!-- ══════ SCREEN: DONE ══════ -->
-  <div class="screen" id="screen-done">
-    <div class="topbar"><p class="logo">Relevamiento</p></div>
-    <div class="done-icon">✓</div>
-    <h1 class="center">¡Listo!</h1>
-    <p class="subtitle center" id="done-msg"></p>
-    <div class="folder-path" id="done-folder" style="display:none;"></div>
-    <button class="btn-primary" id="btn-nuevo-depto">Fotografiar otro depto</button>
-    <button class="btn-secondary" id="btn-ver-sesion-from-done">Ver deptos del proyecto</button>
-  </div>
-
-  <!-- ══════ SCREEN: SESSION ══════ -->
-  <div class="screen" id="screen-session">
-    <div class="topbar">
-      <button class="back-btn" id="btn-back-from-session">←</button>
-      <p class="logo">Proyecto</p>
-    </div>
-    <h1 id="sesion-titulo">—</h1>
-    <p class="subtitle" id="sesion-total" style="color:var(--text-secondary);"></p>
-    <div id="drive-session-status" style="display:none; font-size:13px; color:var(--green-text); background:var(--green-bg); padding:8px 12px; border-radius:var(--radius-md);"></div>
-    <div class="divider"></div>
-    <div class="session-list" id="session-list"></div>
-    <div class="divider"></div>
-    <button class="btn-primary" id="btn-agregar-depto">Agregar departamento</button>
-    <button class="btn-secondary" id="btn-config-from-session">Configuración Drive</button>
-  </div>
-
-  <!-- ══════ SCREEN: DEPTO DETAIL ══════ -->
-  <div class="screen" id="screen-depto-detail">
-    <div class="topbar">
-      <button class="back-btn" id="btn-back-from-detail">←</button>
-      <p class="logo">Departamento</p>
-    </div>
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <h1 id="detail-title">—</h1>
-      <span class="badge badge-blue" id="detail-count-badge"></span>
-    </div>
-    <div id="detail-pending-section" style="display:none;">
-      <p class="field-label">Pendientes de subir a Drive</p>
-      <div id="detail-pending-grid" class="media-grid"></div>
-      <div style="margin-top:8px;"><button class="btn-blue" id="btn-detail-upload-drive">Subir pendientes a Drive</button></div>
-    </div>
-    <div id="detail-saved-section" style="display:none;">
-      <p class="field-label" id="detail-saved-label">En dispositivo</p>
-      <div id="detail-saved-grid" class="media-grid"></div>
-    </div>
-    <p class="empty-msg" id="detail-empty" style="display:none;">No hay archivos en este departamento.</p>
-    <button class="btn-secondary" id="btn-add-more-to-depto">Agregar más archivos aquí</button>
-  </div>
-
+<!-- ── HOME: lista de proyectos ── -->
+<div class="screen active" id="s-home">
+  <div class="topbar"><p class="logo">Relevamiento</p></div>
+  <h1>Proyectos</h1>
+  <p class="sub">Cada proyecto es un edificio. Se guardan permanentemente en este dispositivo.</p>
+  <div id="home-list" class="card-list"></div>
+  <button class="btn btn-dark" id="btn-home-new">Nuevo proyecto</button>
+  <button class="btn btn-out" id="btn-home-config">Configurar Google Drive</button>
 </div>
 
+<!-- ── NEW PROJECT ── -->
+<div class="screen" id="s-new-proj">
+  <div class="topbar"><button class="back-btn" data-back="s-home">←</button><p class="logo">Nuevo proyecto</p></div>
+  <h1>Crear proyecto</h1>
+  <div>
+    <p class="lbl">Nombre del edificio</p>
+    <input type="text" id="inp-proj-name" placeholder="Ej: Edificio Palermo, Planta norte" autocomplete="off"/>
+  </div>
+  <button class="btn btn-dark" id="btn-create-proj" disabled>Crear</button>
+</div>
+
+<!-- ── CONFIG DRIVE ── -->
+<div class="screen" id="s-config">
+  <div class="topbar"><button class="back-btn" data-back="s-home">←</button><p class="logo">Configuración</p></div>
+  <h1>Google Drive</h1>
+  <div class="alert">
+    <strong>Cómo obtener el Client ID (gratis):</strong><br>
+    1. console.cloud.google.com → Nuevo proyecto<br>
+    2. Biblioteca → Drive API → Habilitar<br>
+    3. Credenciales → OAuth → Aplicación web<br>
+    4. Orígenes autorizados JS: la URL de este archivo<br>
+    5. Copiá el Client ID y pegalo abajo
+  </div>
+  <div>
+    <p class="lbl">Google OAuth Client ID</p>
+    <input type="text" id="inp-client-id" placeholder="123456789.apps.googleusercontent.com" autocomplete="off"/>
+  </div>
+  <div id="config-connected" style="display:none" class="success-bar">✓ Drive conectado</div>
+  <button class="btn btn-dark" id="btn-save-config">Guardar y conectar Drive</button>
+  <button class="btn btn-out" id="btn-config-skip">Cerrar</button>
+</div>
+
+<!-- ── PROJECT VIEW: deptos ── -->
+<div class="screen" id="s-proj">
+  <div class="topbar"><button class="back-btn" data-back="s-home">←</button><p class="logo" id="proj-logo">Proyecto</p></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+    <h1 id="proj-title">—</h1>
+    <button class="btn btn-red" style="width:auto;padding:8px 14px;font-size:13px" id="btn-delete-proj">Eliminar</button>
+  </div>
+  <p class="sub" id="proj-meta"></p>
+  <div id="proj-drive-status" style="display:none" class="success-bar"></div>
+  <div class="divider"></div>
+  <div id="proj-depto-list" class="card-list"></div>
+  <p class="empty" id="proj-empty" style="display:none">Todavía no hay departamentos. Agregá uno.</p>
+  <div class="divider"></div>
+  <button class="btn btn-dark" id="btn-proj-add-depto">Agregar departamento</button>
+  <button class="btn btn-out" id="btn-proj-config">Configuración Drive</button>
+</div>
+
+<!-- ── NEW DEPTO ── -->
+<div class="screen" id="s-new-depto">
+  <div class="topbar"><button class="back-btn" data-back="s-proj">←</button><p class="logo">Nuevo departamento</p></div>
+  <h1>¿Qué departamento?</h1>
+  <div>
+    <p class="lbl">Número o nombre</p>
+    <input type="text" id="inp-depto-name" placeholder="Ej: 3B, PB Local 2, Terraza" autocomplete="off"/>
+  </div>
+  <button class="btn btn-dark" id="btn-create-depto" disabled>Ir a fotos</button>
+</div>
+
+<!-- ── DEPTO VIEW: fotos ── -->
+<div class="screen" id="s-depto">
+  <div class="topbar"><button class="back-btn" data-back="s-proj">←</button><p class="logo">Departamento</p></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+    <h1 id="depto-title">—</h1>
+    <button class="btn btn-red" style="width:auto;padding:8px 14px;font-size:13px" id="btn-delete-depto">Eliminar</button>
+  </div>
+
+  <div class="uzrow">
+    <div class="uz">
+      <input type="file" id="fi-photo" accept="image/*" multiple capture="environment"/>
+      <div class="uz-icon">📷</div>
+      <p class="uz-lbl">Fotos</p>
+      <p class="uz-hint">JPG, PNG, HEIC</p>
+    </div>
+    <div class="uz">
+      <input type="file" id="fi-video" accept="video/*" multiple capture="environment"/>
+      <div class="uz-icon">🎥</div>
+      <p class="uz-lbl">Videos</p>
+      <p class="uz-hint">MP4, MOV</p>
+    </div>
+  </div>
+
+  <!-- pending -->
+  <div id="pending-wrap" style="display:none">
+    <p class="lbl" id="pending-lbl">Archivos nuevos</p>
+    <div id="pending-grid" class="mgrid"></div>
+    <button class="btn btn-dark" id="btn-save-local" style="margin-top:8px">Guardar en dispositivo</button>
+    <div id="drive-save-wrap" style="display:none;margin-top:0">
+      <button class="btn btn-blue" id="btn-save-drive">Guardar en dispositivo + subir a Drive</button>
+    </div>
+  </div>
+
+  <!-- saved -->
+  <div id="saved-wrap" style="display:none">
+    <p class="lbl" id="saved-lbl">Archivos guardados</p>
+    <div id="saved-grid" class="mgrid"></div>
+    <div id="pending-drive-wrap" style="display:none;margin-top:8px">
+      <button class="btn btn-blue" id="btn-upload-pending-drive">Subir pendientes a Drive (<span id="pending-drive-count">0</span>)</button>
+    </div>
+  </div>
+
+  <p class="empty" id="depto-empty">Todavía no hay archivos. Usá los botones de arriba para agregar.</p>
+</div>
+
+<!-- ── UPLOADING ── -->
+<div class="screen" id="s-uploading">
+  <div class="topbar"><p class="logo">Guardando</p></div>
+  <h1 id="up-title">Guardando...</h1>
+  <p class="smsg" id="up-status"></p>
+  <div class="prog-wrap"><div class="prog-fill" id="up-prog" style="width:0%"></div></div>
+  <p class="smsg" id="up-detail" style="font-size:13px;margin-top:4px"></p>
+</div>
+
+<!-- ── DONE ── -->
+<div class="screen" id="s-done">
+  <div class="topbar"><p class="logo">Listo</p></div>
+  <div class="done-icon">✓</div>
+  <h1 class="center">¡Guardado!</h1>
+  <p class="smsg center" id="done-msg"></p>
+  <div id="done-path" class="fpath" style="display:none"></div>
+  <button class="btn btn-dark" id="btn-done-back">Volver al departamento</button>
+</div>
+
+</div><!-- wrap -->
+
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightbox-close">×</button>
-  <img id="lightbox-img" src="" style="display:none;" alt="" />
-  <video id="lightbox-video" src="" controls playsinline style="display:none;"></video>
-  <p class="lightbox-name" id="lightbox-name"></p>
+<div class="lb" id="lb">
+  <button class="lb-close" id="lb-close">×</button>
+  <img id="lb-img" src="" style="display:none" alt=""/>
+  <video id="lb-vid" src="" controls playsinline style="display:none"></video>
+  <p class="lb-name" id="lb-name"></p>
 </div>
 
 <script>
-// ══════════════════════════════════════════════════════════════════
-// IndexedDB
-// ══════════════════════════════════════════════════════════════════
-const DB_NAME = 'relevamiento_db', DB_VER = 2;
-let db = null;
-
-function openDB() {
-  return new Promise((res, rej) => {
-    const r = indexedDB.open(DB_NAME, DB_VER);
-    r.onupgradeneeded = e => {
-      const d = e.target.result;
-      // files store
-      if (!d.objectStoreNames.contains('files')) {
-        const s = d.createObjectStore('files', { keyPath: 'id', autoIncrement: true });
-        s.createIndex('projectId', 'projectId', { unique: false });
-        s.createIndex('depto', 'depto', { unique: false });
-        s.createIndex('projectDepto', ['projectId','depto'], { unique: false });
-      }
-      // projects store
-      if (!d.objectStoreNames.contains('projects')) {
-        d.createObjectStore('projects', { keyPath: 'id', autoIncrement: true });
+// ═══════════════════════════════════════════════════
+// DB
+// ═══════════════════════════════════════════════════
+let db;
+function openDB(){
+  return new Promise((ok,fail)=>{
+    const r=indexedDB.open('relevamiento',3);
+    r.onupgradeneeded=e=>{
+      const d=e.target.result;
+      if(!d.objectStoreNames.contains('files')){
+        d.createObjectStore('files',{keyPath:'id',autoIncrement:true});
       }
     };
-    r.onsuccess = e => { db = e.target.result; res(db); };
-    r.onerror = rej;
+    r.onsuccess=e=>{db=e.target.result;ok()};
+    r.onerror=e=>{console.error('DB error',e);fail(e)};
   });
 }
 
-function tx(store, mode) { return db.transaction(store, mode).objectStore(store); }
-
-function dbRun(store, mode, fn) {
-  return new Promise((res, rej) => {
-    const t = db.transaction(store, mode);
-    const s = t.objectStore(store);
-    const r = fn(s);
-    r.onsuccess = e => res(e.target.result);
-    r.onerror = rej;
+function dbAdd(rec){
+  return new Promise((ok,fail)=>{
+    const t=db.transaction('files','readwrite');
+    const r=t.objectStore('files').add(rec);
+    r.onsuccess=e=>ok(e.target.result);
+    r.onerror=fail;
   });
 }
 
-// Projects
-function dbGetAllProjects() { return dbRun('projects','readonly', s => s.getAll()); }
-function dbAddProject(p) { return dbRun('projects','readwrite', s => s.add(p)); }
-function dbUpdateProject(p) { return dbRun('projects','readwrite', s => s.put(p)); }
-
-// Files
-function dbAddFile(rec) { return dbRun('files','readwrite', s => s.add(rec)); }
-
-function dbGetFilesByProject(projectId) {
-  return new Promise((res, rej) => {
-    const r = db.transaction('files','readonly').objectStore('files').index('projectId').getAll(projectId);
-    r.onsuccess = e => res(e.target.result);
-    r.onerror = rej;
+function dbGetAll(){
+  return new Promise((ok,fail)=>{
+    const r=db.transaction('files','readonly').objectStore('files').getAll();
+    r.onsuccess=e=>ok(e.target.result);
+    r.onerror=fail;
   });
 }
 
-function dbGetFilesByProjectDepto(projectId, depto) {
-  return new Promise((res, rej) => {
-    const r = db.transaction('files','readonly').objectStore('files').index('projectDepto').getAll([projectId, depto]);
-    r.onsuccess = e => res(e.target.result);
-    r.onerror = rej;
+function dbDelete(id){
+  return new Promise((ok,fail)=>{
+    const r=db.transaction('files','readwrite').objectStore('files').delete(id);
+    r.onsuccess=ok; r.onerror=fail;
   });
 }
 
-function dbSetFileStatus(id, status, driveId) {
-  return new Promise((res, rej) => {
-    const store = db.transaction('files','readwrite').objectStore('files');
-    const r = store.get(id);
-    r.onsuccess = e => {
-      const rec = e.target.result;
-      rec.status = status;
-      if (driveId) rec.driveId = driveId;
-      store.put(rec);
-      res();
-    };
-    r.onerror = rej;
+function dbUpdate(rec){
+  return new Promise((ok,fail)=>{
+    const r=db.transaction('files','readwrite').objectStore('files').put(rec);
+    r.onsuccess=ok; r.onerror=fail;
   });
 }
 
-// ══════════════════════════════════════════════════════════════════
+async function dbGetForDepto(projId,deptoName){
+  const all=await dbGetAll();
+  return all.filter(f=>f.projId===projId && f.depto===deptoName);
+}
+
+async function dbDeleteForDepto(projId,deptoName){
+  const recs=await dbGetForDepto(projId,deptoName);
+  for(const r of recs) await dbDelete(r.id);
+}
+
+async function dbDeleteForProject(projId){
+  const all=await dbGetAll();
+  const mine=all.filter(f=>f.projId===projId);
+  for(const r of mine) await dbDelete(r.id);
+}
+
+// ═══════════════════════════════════════════════════
+// PREFS (localStorage) — only clientId
+// ═══════════════════════════════════════════════════
+function getPrefs(){try{return JSON.parse(localStorage.getItem('rel_prefs')||'{}')}catch{return{}}}
+function savePrefs(p){localStorage.setItem('rel_prefs',JSON.stringify(p))}
+
+// ═══════════════════════════════════════════════════
+// PROJECTS (localStorage)
+// ═══════════════════════════════════════════════════
+function getProjects(){try{return JSON.parse(localStorage.getItem('rel_projects')||'[]')}catch{return[]}}
+function saveProjects(ps){localStorage.setItem('rel_projects',JSON.stringify(ps))}
+function genId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+// ═══════════════════════════════════════════════════
 // State
-// ══════════════════════════════════════════════════════════════════
-const PREF_KEY = 'rel_prefs_v3';
-function loadPrefs() { try { return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; } catch { return {}; } }
-function savePrefs() { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); }
+// ═══════════════════════════════════════════════════
+let prefs=getPrefs();
+let projects=getProjects();
+let accessToken=null;
+let tokenExpiry=0;
+let currentProj=null;   // project object
+let currentDepto=null;  // depto name string
+let pendingFiles=[];    // File[] not yet saved
+let afterUploadReturn=null; // which screen to go back to after done
 
-let prefs = loadPrefs(); // { clientId, activeProjectId }
-let accessToken = null;
-let tokenExpiry = 0;
-
-let currentProject = null;  // full project object from DB
-let currentDepto = '';
-let pendingFiles = [];
-let sessionFromScreen = 'screen-depto';
-let detailDeptoName = '';
-
-const $ = id => document.getElementById(id);
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0,0); }
-function setProgress(pct, status, detail) { $('progress-fill').style.width = pct+'%'; $('upload-status').textContent = status; $('upload-detail').textContent = detail||''; }
-function blobToDataURL(blob) { return new Promise(res => { const fr = new FileReader(); fr.onload = e => res(e.target.result); fr.readAsDataURL(blob); }); }
-function dataURLToBlob(dataUrl) {
-  const [h, b] = dataUrl.split(',');
-  const mime = h.match(/:(.*?);/)[1];
-  const bin = atob(b); const arr = new Uint8Array(bin.length);
-  for (let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+// ═══════════════════════════════════════════════════
+// DOM helpers
+// ═══════════════════════════════════════════════════
+const $=id=>document.getElementById(id);
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function setProgress(pct,status,detail){
+  $('up-prog').style.width=pct+'%';
+  $('up-status').textContent=status;
+  $('up-detail').textContent=detail||'';
+}
+function blobToDataURL(blob){
+  return new Promise(ok=>{const fr=new FileReader();fr.onload=e=>ok(e.target.result);fr.readAsDataURL(blob)});
+}
+function dataURLtoBlob(dataUrl){
+  const[h,b]=dataUrl.split(',');
+  const mime=h.match(/:(.*?);/)[1];
+  const bin=atob(b);const arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
   return new Blob([arr],{type:mime});
 }
-function tokenValid() { return accessToken && tokenExpiry > Date.now() + 30000; }
+function tokenOk(){return accessToken&&tokenExpiry>Date.now()+30000}
 
-// ══════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════
 // Boot
-// ══════════════════════════════════════════════════════════════════
-openDB().then(async () => {
+// ═══════════════════════════════════════════════════
+openDB().then(()=>{
   // Handle OAuth redirect
-  const hash = new URLSearchParams(window.location.hash.slice(1));
-  const token = hash.get('access_token');
-  if (token) {
-    accessToken = token;
-    tokenExpiry = Date.now() + parseInt(hash.get('expires_in')||'3600') * 1000;
-    sessionStorage.setItem('rel_tok', accessToken);
-    sessionStorage.setItem('rel_exp', String(tokenExpiry));
-    window.history.replaceState({}, '', window.location.pathname);
-    // go to wherever we came from
-    await renderHome();
-    return;
+  const hash=new URLSearchParams(window.location.hash.slice(1));
+  const tok=hash.get('access_token');
+  if(tok){
+    accessToken=tok;
+    tokenExpiry=Date.now()+parseInt(hash.get('expires_in')||'3600')*1000;
+    sessionStorage.setItem('rt',accessToken);
+    sessionStorage.setItem('re',String(tokenExpiry));
+    window.history.replaceState({},'',window.location.pathname);
   }
-
   // Restore session token
-  const st = sessionStorage.getItem('rel_tok');
-  const se = parseInt(sessionStorage.getItem('rel_exp')||'0');
-  if (st && se > Date.now() + 60000) { accessToken = st; tokenExpiry = se; }
+  const st=sessionStorage.getItem('rt');
+  const se=parseInt(sessionStorage.getItem('re')||'0');
+  if(st&&se>Date.now()+60000&&!accessToken){accessToken=st;tokenExpiry=se}
 
-  await renderHome();
+  renderHome();
+}).catch(err=>{
+  alert('Error al abrir la base de datos. Recargá la página.');
+  console.error(err);
 });
 
-// ══════════════════════════════════════════════════════════════════
-// Screen: HOME
-// ══════════════════════════════════════════════════════════════════
-async function renderHome() {
-  const projects = await dbGetAllProjects();
-  const list = $('project-list');
-  list.innerHTML = '';
+// ═══════════════════════════════════════════════════
+// Back buttons (generic)
+// ═══════════════════════════════════════════════════
+document.querySelectorAll('.back-btn[data-back]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const target=btn.getAttribute('data-back');
+    if(target==='s-home') renderHome();
+    else if(target==='s-proj') renderProj();
+    else show(target);
+  });
+});
 
-  if (projects.length === 0) {
-    list.innerHTML = '<p class="empty-msg">Todavía no hay proyectos. Creá uno para empezar.</p>';
+// ═══════════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════════
+function renderHome(){
+  projects=getProjects();
+  const list=$('home-list');
+  list.innerHTML='';
+  if(!projects.length){
+    list.innerHTML='<p class="empty">No hay proyectos. Creá uno para empezar.</p>';
   } else {
-    // Sort: most recently touched first
-    projects.sort((a,b) => (b.lastUsed||0) - (a.lastUsed||0));
-    projects.forEach(p => {
-      const card = document.createElement('div');
-      card.className = 'project-card' + (p.id === prefs.activeProjectId ? ' active-proj' : '');
-      const deptoCount = p.deptos ? p.deptos.length : 0;
-      const pending = p.deptos ? p.deptos.reduce((a,d) => a+(d.pendingCount||0),0) : 0;
-      const pendingStr = pending > 0 ? ` · <span style="color:var(--amber-text)">${pending} pend. Drive</span>` : '';
-      const driveStr = p.rootFolderId ? ' · Drive ✓' : '';
-      card.innerHTML = `
-        <div>
-          <div class="pname">${p.name}</div>
-          <div class="pmeta">${deptoCount} depto${deptoCount!==1?'s':''} · ${p.totalFiles||0} archivos${driveStr}${pendingStr}</div>
-        </div>
-        <div class="parrow">›</div>`;
-      card.onclick = () => openProject(p);
-      list.appendChild(card);
+    [...projects].sort((a,b)=>(b.lastUsed||0)-(a.lastUsed||0)).forEach(p=>{
+      const deptoCount=(p.deptos||[]).length;
+      const pending=(p.deptos||[]).reduce((a,d)=>a+(d.pendingCount||0),0);
+      const driveIcon=p.rootFolderId?' · Drive ✓':'';
+      const pendStr=pending>0?` · <span style="color:var(--ambertx)">${pending} pend.</span>`:'';
+      const c=document.createElement('div');
+      c.className='card';
+      c.innerHTML=`<div class="card-body"><div class="card-name">${p.name}</div><div class="card-meta">${deptoCount} depto${deptoCount!==1?'s':''}${driveIcon}${pendStr}</div></div><div class="card-arrow">›</div>`;
+      c.onclick=()=>openProj(p);
+      list.appendChild(c);
     });
   }
 
-  show('screen-home');
+  // Show drive status in config button
+  const hasDrive=prefs.clientId&&tokenOk();
+  $('btn-home-config').textContent=hasDrive?'Drive conectado ✓':'Configurar Google Drive';
+
+  show('s-home');
 }
 
-$('btn-new-project').onclick = () => {
-  $('input-new-project-name').value = '';
-  $('btn-create-project').disabled = true;
-  show('screen-new-project');
+$('btn-home-new').onclick=()=>{
+  $('inp-proj-name').value='';
+  $('btn-create-proj').disabled=true;
+  show('s-new-proj');
 };
 
-$('btn-home-config').onclick = () => {
-  $('input-client-id').value = prefs.clientId || '';
-  $('config-status').style.display = 'none';
-  show('screen-config');
+$('btn-home-config').onclick=()=>{
+  $('inp-client-id').value=prefs.clientId||'';
+  $('config-connected').style.display=tokenOk()?'block':'none';
+  show('s-config');
 };
 
-// ══════════════════════════════════════════════════════════════════
-// Screen: NEW PROJECT
-// ══════════════════════════════════════════════════════════════════
-$('btn-back-from-new-project').onclick = renderHome;
-$('input-new-project-name').oninput = () => { $('btn-create-project').disabled = !$('input-new-project-name').value.trim(); };
-$('input-new-project-name').onkeydown = e => { if (e.key==='Enter' && $('input-new-project-name').value.trim()) createProject(); };
-$('btn-create-project').onclick = createProject;
+// ═══════════════════════════════════════════════════
+// NEW PROJECT
+// ═══════════════════════════════════════════════════
+$('inp-proj-name').oninput=()=>{$('btn-create-proj').disabled=!$('inp-proj-name').value.trim()};
+$('inp-proj-name').onkeydown=e=>{if(e.key==='Enter'&&$('inp-proj-name').value.trim())createProj()};
+$('btn-create-proj').onclick=createProj;
 
-async function createProject() {
-  const name = $('input-new-project-name').value.trim();
-  if (!name) return;
-  const p = { name, deptos: [], totalFiles: 0, rootFolderId: null, createdAt: Date.now(), lastUsed: Date.now() };
-  const id = await dbAddProject(p);
-  p.id = id;
-  prefs.activeProjectId = id;
-  savePrefs();
-  openProject(p);
+function createProj(){
+  const name=$('inp-proj-name').value.trim();
+  if(!name)return;
+  const p={id:genId(),name,deptos:[],rootFolderId:null,totalFiles:0,createdAt:Date.now(),lastUsed:Date.now()};
+  projects.push(p);
+  saveProjects(projects);
+  openProj(p);
 }
 
-async function openProject(p) {
-  currentProject = p;
-  p.lastUsed = Date.now();
-  prefs.activeProjectId = p.id;
-  savePrefs();
-  await dbUpdateProject(p);
-  goToDepto();
-}
-
-// ══════════════════════════════════════════════════════════════════
-// Screen: CONFIG
-// ══════════════════════════════════════════════════════════════════
-$('btn-back-from-config').onclick = renderHome;
-$('btn-skip-config').onclick = () => renderHome();
-
-$('btn-save-config').onclick = () => {
-  const cid = $('input-client-id').value.trim();
-  if (!cid) { alert('Ingresá el Client ID.'); return; }
-  prefs.clientId = cid;
-  savePrefs();
+// ═══════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════
+$('btn-save-config').onclick=()=>{
+  const cid=$('inp-client-id').value.trim();
+  if(!cid){alert('Ingresá el Client ID.');return}
+  prefs.clientId=cid;
+  savePrefs(prefs);
   doOAuth();
 };
+$('btn-config-skip').onclick=()=>{
+  // go back to wherever makes sense
+  if(currentProj) renderProj(); else renderHome();
+};
 
-function doOAuth() {
-  const params = new URLSearchParams({
-    client_id: prefs.clientId,
-    redirect_uri: window.location.origin + window.location.pathname,
-    response_type: 'token',
-    scope: 'https://www.googleapis.com/auth/drive.file',
-    prompt: 'select_account'
+function doOAuth(){
+  const p=new URLSearchParams({
+    client_id:prefs.clientId,
+    redirect_uri:window.location.origin+window.location.pathname,
+    response_type:'token',
+    scope:'https://www.googleapis.com/auth/drive.file',
+    prompt:'select_account'
   });
-  window.location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + params;
+  window.location.href='https://accounts.google.com/o/oauth2/v2/auth?'+p;
 }
 
-// ══════════════════════════════════════════════════════════════════
-// Screen: DEPTO
-// ══════════════════════════════════════════════════════════════════
-function goToDepto() {
-  $('depto-logo').textContent = currentProject.name;
-  show('screen-depto');
-  renderRecents();
-  $('input-depto').value = '';
-  $('btn-ir-fotos').disabled = true;
+// ═══════════════════════════════════════════════════
+// PROJECT VIEW
+// ═══════════════════════════════════════════════════
+function openProj(p){
+  currentProj=p;
+  p.lastUsed=Date.now();
+  saveProjects(projects);
+  renderProj();
 }
 
-$('btn-back-from-depto').onclick = renderHome;
-$('input-depto').oninput = () => { $('btn-ir-fotos').disabled = !$('input-depto').value.trim(); };
-$('input-depto').onkeydown = e => { if (e.key==='Enter' && $('input-depto').value.trim()) goToFotos(); };
-$('btn-ir-fotos').onclick = goToFotos;
-$('btn-ver-sesion-from-depto').onclick = () => { sessionFromScreen = 'screen-depto'; renderSession(); };
+async function renderProj(){
+  if(!currentProj)return renderHome();
+  $('proj-logo').textContent=currentProj.name;
+  $('proj-title').textContent=currentProj.name;
 
-async function renderRecents() {
-  const deptos = currentProject.deptos || [];
-  if (deptos.length === 0) { $('recent-wrap').style.display = 'none'; return; }
-  $('recent-wrap').style.display = 'block';
-  const list = $('recent-list');
-  list.innerHTML = '';
-  [...deptos].reverse().slice(0,6).forEach(d => {
-    const el = document.createElement('div');
-    el.className = 'session-item';
-    const badge = d.pendingCount > 0
-      ? `<span class="badge badge-amber">${d.pendingCount} pend.</span>`
-      : `<span class="badge badge-green">✓ ${d.fotos}</span>`;
-    el.innerHTML = `<span class="sname">${d.nombre}</span><span class="smeta">${badge}<span style="color:var(--text-tertiary);font-size:14px;">›</span></span>`;
-    el.onclick = () => { $('input-depto').value = d.nombre; $('btn-ir-fotos').disabled = false; $('input-depto').focus(); };
-    list.appendChild(el);
-  });
+  // Count files from DB
+  const allFiles=await dbGetAll();
+  const projFiles=allFiles.filter(f=>f.projId===currentProj.id);
+  const pending=projFiles.filter(f=>f.status==='local').length;
+  $('proj-meta').textContent=`${(currentProj.deptos||[]).length} departamentos · ${projFiles.length} archivos guardados`;
+
+  if(prefs.clientId&&pending===0&&projFiles.length>0){
+    $('proj-drive-status').style.display='block';
+    $('proj-drive-status').textContent='✓ Todos los archivos están subidos a Drive';
+  } else if(prefs.clientId&&pending>0){
+    $('proj-drive-status').style.display='block';
+    $('proj-drive-status').style.background='var(--amberbg)';
+    $('proj-drive-status').style.color='var(--ambertx)';
+    $('proj-drive-status').textContent=`${pending} archivo${pending!==1?'s':''} pendiente${pending!==1?'s':''} de subir a Drive`;
+  } else {
+    $('proj-drive-status').style.display='none';
+  }
+
+  const list=$('proj-depto-list');
+  list.innerHTML='';
+  const deptos=currentProj.deptos||[];
+  $('proj-empty').style.display=deptos.length?'none':'block';
+
+  for(const d of deptos){
+    // Get real counts from DB
+    const dFiles=projFiles.filter(f=>f.depto===d.nombre);
+    const dPending=dFiles.filter(f=>f.status==='local').length;
+    const badge=prefs.clientId
+      ?(dPending>0?`<span class="bdg bdg-amber">${dPending} pend.</span>`:`<span class="bdg bdg-green">✓ Drive</span>`)
+      :`<span class="bdg bdg-blue">${dFiles.length}</span>`;
+    const c=document.createElement('div');
+    c.className='card';
+    c.innerHTML=`<div class="card-body"><div class="card-name">${d.nombre}</div><div class="card-meta">${dFiles.length} archivo${dFiles.length!==1?'s':''}</div></div>${badge}<div class="card-arrow">›</div>`;
+    c.onclick=()=>openDepto(d.nombre);
+    list.appendChild(c);
+  }
+
+  show('s-proj');
 }
 
-// ══════════════════════════════════════════════════════════════════
-// Screen: FOTOS
-// ══════════════════════════════════════════════════════════════════
-function goToFotos() {
-  currentDepto = $('input-depto').value.trim();
-  if (!currentDepto) return;
-  $('fotos-badge').textContent = currentDepto;
-  pendingFiles = [];
-  $('pending-grid').innerHTML = '';
-  $('saved-grid').innerHTML = '';
-  $('pending-section').style.display = 'none';
-  $('saved-section').style.display = 'none';
-  $('btn-guardar-local').disabled = true;
-  $('btn-subir-drive').disabled = true;
-  $('drive-btn-wrap').style.display = (prefs.clientId) ? 'block' : 'none';
-  $('file-input-photo').value = '';
-  $('file-input-video').value = '';
-  loadSavedForDepto();
-  show('screen-fotos');
+$('btn-delete-proj').onclick=async()=>{
+  if(!confirm(`¿Eliminar "${currentProj.name}"? Se borrarán todos los archivos guardados en este dispositivo. Los archivos ya subidos a Drive NO se borran.`))return;
+  await dbDeleteForProject(currentProj.id);
+  projects=projects.filter(p=>p.id!==currentProj.id);
+  saveProjects(projects);
+  currentProj=null;
+  renderHome();
+};
+
+$('btn-proj-add-depto').onclick=()=>{
+  $('inp-depto-name').value='';
+  $('btn-create-depto').disabled=true;
+  show('s-new-depto');
+};
+
+$('btn-proj-config').onclick=()=>{
+  $('inp-client-id').value=prefs.clientId||'';
+  $('config-connected').style.display=tokenOk()?'block':'none';
+  show('s-config');
+};
+
+// ═══════════════════════════════════════════════════
+// NEW DEPTO
+// ═══════════════════════════════════════════════════
+$('inp-depto-name').oninput=()=>{$('btn-create-depto').disabled=!$('inp-depto-name').value.trim()};
+$('inp-depto-name').onkeydown=e=>{if(e.key==='Enter'&&$('inp-depto-name').value.trim())createDepto()};
+$('btn-create-depto').onclick=createDepto;
+
+function createDepto(){
+  const name=$('inp-depto-name').value.trim();
+  if(!name)return;
+  // Add to project if not exists
+  if(!currentProj.deptos) currentProj.deptos=[];
+  if(!currentProj.deptos.find(d=>d.nombre===name)){
+    currentProj.deptos.push({nombre:name,pendingCount:0});
+    saveProjects(projects);
+  }
+  openDepto(name);
 }
 
-async function loadSavedForDepto() {
-  const recs = await dbGetFilesByProjectDepto(currentProject.id, currentDepto);
-  if (recs.length > 0) {
-    $('saved-section').style.display = 'block';
-    renderMediaGrid($('saved-grid'), recs);
+// ═══════════════════════════════════════════════════
+// DEPTO VIEW
+// ═══════════════════════════════════════════════════
+async function openDepto(name){
+  currentDepto=name;
+  pendingFiles=[];
+  $('depto-title').textContent=name;
+  $('fi-photo').value='';
+  $('fi-video').value='';
+  $('pending-wrap').style.display='none';
+  $('pending-grid').innerHTML='';
+
+  // Show/hide drive buttons
+  $('drive-save-wrap').style.display=prefs.clientId?'block':'none';
+
+  await refreshDeptoSaved();
+  show('s-depto');
+}
+
+async function refreshDeptoSaved(){
+  const recs=await dbGetForDepto(currentProj.id,currentDepto);
+  const pending=recs.filter(r=>r.status==='local');
+  const uploaded=recs.filter(r=>r.status==='uploaded');
+  const total=recs.length;
+
+  $('depto-empty').style.display=total===0&&pendingFiles.length===0?'block':'none';
+  $('saved-wrap').style.display=total>0?'block':'none';
+
+  if(total>0){
+    $('saved-lbl').textContent=`Archivos guardados (${total})`;
+    renderMediaGrid($('saved-grid'),recs,false);
+    // Pending drive button
+    if(prefs.clientId&&pending.length>0){
+      $('pending-drive-wrap').style.display='block';
+      $('pending-drive-count').textContent=pending.length;
+    } else {
+      $('pending-drive-wrap').style.display='none';
+    }
   }
 }
 
-$('btn-back-from-fotos').onclick = goToDepto;
-$('file-input-photo').onchange = e => { addFiles(Array.from(e.target.files)); e.target.value=''; };
-$('file-input-video').onchange = e => { addFiles(Array.from(e.target.files)); e.target.value=''; };
+$('fi-photo').onchange=e=>{addFiles(Array.from(e.target.files));e.target.value=''};
+$('fi-video').onchange=e=>{addFiles(Array.from(e.target.files));e.target.value=''};
 
-function addFiles(files) { pendingFiles = [...pendingFiles, ...files]; renderPendingGrid(); }
+function addFiles(files){
+  pendingFiles=[...pendingFiles,...files];
+  renderPendingGrid();
+  $('depto-empty').style.display='none';
+}
 
-function renderPendingGrid() {
-  const grid = $('pending-grid');
-  grid.innerHTML = '';
-  const n = pendingFiles.length;
-  $('pending-label').textContent = `Archivos a guardar (${n})`;
-  $('pending-section').style.display = n > 0 ? 'block' : 'none';
-  $('btn-guardar-local').disabled = n === 0;
-  $('btn-subir-drive').disabled = n === 0;
-  pendingFiles.forEach((f, i) => {
-    const isVid = f.type.startsWith('video/');
-    const url = URL.createObjectURL(f);
-    const div = makeThumb(isVid, url, f.name);
-    const rm = document.createElement('button');
-    rm.className = 'rm-btn'; rm.textContent = '×';
-    rm.onclick = e => { e.stopPropagation(); pendingFiles.splice(i,1); renderPendingGrid(); };
-    div.append(rm);
+function renderPendingGrid(){
+  const grid=$('pending-grid');
+  grid.innerHTML='';
+  const n=pendingFiles.length;
+  $('pending-wrap').style.display=n>0?'block':'none';
+  $('pending-lbl').textContent=`Archivos nuevos (${n})`;
+  $('btn-save-local').disabled=n===0;
+  $('btn-save-drive').disabled=n===0;
+  pendingFiles.forEach((f,i)=>{
+    const isVid=f.type.startsWith('video/');
+    const url=URL.createObjectURL(f);
+    const div=makeThumb(isVid,url,f.name,true);
+    const rm=div.querySelector('.rm-btn');
+    if(rm)rm.onclick=ev=>{ev.stopPropagation();URL.revokeObjectURL(url);pendingFiles.splice(i,1);renderPendingGrid()};
     grid.appendChild(div);
   });
 }
 
-function renderMediaGrid(container, records) {
-  container.innerHTML = '';
-  records.forEach(rec => {
-    const div = makeThumb(rec.mediaType==='video', rec.dataUrl, rec.name);
+function renderMediaGrid(container,recs,showRm){
+  container.innerHTML='';
+  recs.forEach(rec=>{
+    const div=makeThumb(rec.mediaType==='video',rec.dataUrl,rec.name,showRm);
+    if(showRm){
+      const rm=div.querySelector('.rm-btn');
+      if(rm)rm.onclick=async ev=>{
+        ev.stopPropagation();
+        if(!confirm('¿Eliminar este archivo del dispositivo?'))return;
+        await dbDelete(rec.id);
+        await refreshDeptoSaved();
+      };
+    }
     container.appendChild(div);
   });
 }
 
-function makeThumb(isVid, src, name) {
-  const div = document.createElement('div');
-  div.className = 'media-thumb';
-  if (isVid) {
-    const v = document.createElement('video');
-    v.src = src; v.muted = true; v.playsInline = true;
-    v.onloadedmetadata = () => { v.currentTime = 0.5; };
-    const badge = document.createElement('span');
-    badge.className = 'vid-badge'; badge.textContent = 'VIDEO';
-    div.append(v, badge);
-    div.onclick = () => openLightbox(null, src, name);
+function makeThumb(isVid,src,name,showRm){
+  const div=document.createElement('div');
+  div.className='mthumb';
+  if(isVid){
+    const v=document.createElement('video');
+    v.src=src;v.muted=true;v.playsInline=true;
+    v.onloadedmetadata=()=>{v.currentTime=0.5};
+    const b=document.createElement('span');
+    b.className='vbadge';b.textContent='VIDEO';
+    div.append(v,b);
+    div.onclick=()=>openLB(null,src,name);
   } else {
-    const img = document.createElement('img');
-    img.src = src;
+    const img=document.createElement('img');
+    img.src=src;
     div.append(img);
-    div.onclick = () => openLightbox(src, null, name);
+    div.onclick=()=>openLB(src,null,name);
+  }
+  if(showRm){
+    const rm=document.createElement('button');
+    rm.className='rm-btn';rm.textContent='×';
+    div.append(rm);
   }
   return div;
 }
 
-$('btn-cambiar-depto').onclick = goToDepto;
-$('btn-guardar-local').onclick = () => saveFlow(false);
-$('btn-subir-drive').onclick = () => {
-  if (!tokenValid()) { doOAuth(); return; }
+$('btn-delete-depto').onclick=async()=>{
+  if(!confirm(`¿Eliminar el departamento "${currentDepto}"? Se borrarán todos sus archivos del dispositivo. Los ya subidos a Drive NO se borran.`))return;
+  await dbDeleteForDepto(currentProj.id,currentDepto);
+  currentProj.deptos=(currentProj.deptos||[]).filter(d=>d.nombre!==currentDepto);
+  saveProjects(projects);
+  currentDepto=null;
+  renderProj();
+};
+
+$('btn-save-local').onclick=()=>saveFlow(false);
+$('btn-save-drive').onclick=()=>{
+  if(!tokenOk()&&prefs.clientId){doOAuth();return}
   saveFlow(true);
 };
 
-async function saveFlow(withDrive) {
-  if (!pendingFiles.length) return;
-  show('screen-uploading');
-  $('uploading-title').textContent = withDrive ? 'Guardando y subiendo...' : 'Guardando...';
-  setProgress(0, 'Guardando en dispositivo...', '');
+$('btn-upload-pending-drive').onclick=async()=>{
+  if(!tokenOk()){if(prefs.clientId)doOAuth();else{alert('Configurá Drive primero.');return}return}
+  const recs=await dbGetForDepto(currentProj.id,currentDepto);
+  const pending=recs.filter(r=>r.status==='local');
+  if(!pending.length)return;
+  afterUploadReturn='s-depto';
+  await driveUploadFlow(pending,false);
+};
 
-  const saved = [];
-  for (let i = 0; i < pendingFiles.length; i++) {
-    const f = pendingFiles[i];
-    setProgress(Math.round((i/pendingFiles.length)*(withDrive?40:90)), 'Guardando en dispositivo...', `Archivo ${i+1} de ${pendingFiles.length}`);
-    const dataUrl = await blobToDataURL(f);
-    const rec = { projectId: currentProject.id, depto: currentDepto, name: f.name, mediaType: f.type.startsWith('video/')?'video':'image', mimeType: f.type, dataUrl, status: 'local', ts: Date.now() };
-    const id = await dbAddFile(rec);
-    rec.id = id;
-    saved.push(rec);
+async function saveFlow(withDrive){
+  if(!pendingFiles.length)return;
+  afterUploadReturn='s-depto';
+  show('s-uploading');
+  $('up-title').textContent=withDrive?'Guardando y subiendo...':'Guardando...';
+  setProgress(0,'Guardando en dispositivo...','');
+
+  const saved=[];
+  for(let i=0;i<pendingFiles.length;i++){
+    const f=pendingFiles[i];
+    setProgress(Math.round((i/pendingFiles.length)*(withDrive?40:90)),'Guardando en dispositivo...',`Archivo ${i+1} de ${pendingFiles.length}`);
+    try{
+      const dataUrl=await blobToDataURL(f);
+      const rec={projId:currentProj.id,depto:currentDepto,name:f.name,mediaType:f.type.startsWith('video/')?'video':'image',mimeType:f.type,dataUrl,status:'local',ts:Date.now()};
+      const id=await dbAdd(rec);
+      rec.id=id;
+      saved.push(rec);
+    }catch(e){console.error('Save error',e)}
   }
 
   // Update project metadata
-  await updateProjectDepto(currentDepto, saved.length, !withDrive);
-  pendingFiles = [];
+  if(!currentProj.deptos)currentProj.deptos=[];
+  let d=currentProj.deptos.find(x=>x.nombre===currentDepto);
+  if(!d){d={nombre:currentDepto,pendingCount:0};currentProj.deptos.push(d)}
+  d.pendingCount=(d.pendingCount||0)+(withDrive?0:saved.length);
+  currentProj.lastUsed=Date.now();
+  saveProjects(projects);
+  pendingFiles=[];
 
-  if (withDrive) {
-    await driveUploadFlow(saved);
+  if(withDrive){
+    await driveUploadFlow(saved,true);
   } else {
-    setProgress(100, 'Guardado en dispositivo ✓', '');
-    showDone(saved.length, false);
+    setProgress(100,'Guardado en dispositivo ✓','');
+    showDone(saved.length,false);
   }
 }
 
-async function updateProjectDepto(nombre, count, hasPending) {
-  if (!currentProject.deptos) currentProject.deptos = [];
-  let d = currentProject.deptos.find(x => x.nombre === nombre);
-  if (d) {
-    d.fotos = (d.fotos||0) + count;
-    d.pendingCount = hasPending ? (d.pendingCount||0) + count : (d.pendingCount||0);
-  } else {
-    currentProject.deptos.push({ nombre, fotos: count, pendingCount: hasPending ? count : 0 });
-  }
-  currentProject.totalFiles = (currentProject.totalFiles||0) + count;
-  currentProject.lastUsed = Date.now();
-  await dbUpdateProject(currentProject);
-}
-
-async function markDeptoUploaded(nombre, count) {
-  const d = currentProject.deptos && currentProject.deptos.find(x => x.nombre === nombre);
-  if (d) d.pendingCount = Math.max(0, (d.pendingCount||0) - count);
-  currentProject.lastUsed = Date.now();
-  await dbUpdateProject(currentProject);
-}
-
-// ══════════════════════════════════════════════════════════════════
-// Drive upload
-// ══════════════════════════════════════════════════════════════════
-async function driveUploadFlow(records) {
-  setProgress(42, 'Conectando con Drive...', '');
-  try {
-    if (!currentProject.rootFolderId) {
-      setProgress(46, `Creando carpeta "${currentProject.name}"...`, '');
-      currentProject.rootFolderId = await driveCreateFolder(currentProject.name, null);
-      await dbUpdateProject(currentProject);
+// ═══════════════════════════════════════════════════
+// Drive
+// ═══════════════════════════════════════════════════
+async function driveUploadFlow(records,savedJustNow){
+  show('s-uploading');
+  $('up-title').textContent='Subiendo a Drive...';
+  setProgress(savedJustNow?42:5,'Conectando con Drive...','');
+  try{
+    if(!currentProj.rootFolderId){
+      setProgress(savedJustNow?46:10,`Creando carpeta "${currentProj.name}"...`,'');
+      currentProj.rootFolderId=await driveCreateFolder(currentProj.name,null);
+      saveProjects(projects);
     }
-    setProgress(50, `Carpeta "${currentDepto}"...`, '');
-    const deptoId = await driveGetOrCreate(currentDepto, currentProject.rootFolderId);
+    setProgress(savedJustNow?50:20,`Carpeta "${currentDepto}"...`,'');
+    const deptoFolderId=await driveGetOrCreate(currentDepto,currentProj.rootFolderId);
 
-    for (let i = 0; i < records.length; i++) {
-      const pct = 50 + Math.round((i/records.length)*46);
-      setProgress(pct, 'Subiendo a Drive...', `Archivo ${i+1} de ${records.length}`);
-      const blob = dataURLToBlob(records[i].dataUrl);
-      const res = await driveUpload(records[i].name, blob, records[i].mimeType, deptoId);
-      await dbSetFileStatus(records[i].id, 'uploaded', res.id);
+    for(let i=0;i<records.length;i++){
+      const pct=(savedJustNow?50:20)+Math.round((i/records.length)*(savedJustNow?46:75));
+      setProgress(pct,'Subiendo a Drive...',`Archivo ${i+1} de ${records.length}`);
+      const blob=dataURLtoBlob(records[i].dataUrl);
+      const res=await driveUpload(records[i].name,blob,records[i].mimeType,deptoFolderId);
+      await dbUpdate({...records[i],status:'uploaded',driveId:res.id});
     }
 
-    await markDeptoUploaded(currentDepto, records.length);
-    setProgress(100, 'Todo guardado y subido ✓', '');
-    showDone(records.length, true);
-  } catch (err) {
+    // Update pending count
+    let d=currentProj.deptos&&currentProj.deptos.find(x=>x.nombre===currentDepto);
+    if(d)d.pendingCount=Math.max(0,(d.pendingCount||0)-records.length);
+    saveProjects(projects);
+
+    setProgress(100,'Todo subido a Drive ✓','');
+    showDone(records.length,true);
+  }catch(err){
     console.error(err);
-    setProgress(100, 'Guardado en dispositivo ✓ — Drive falló', err.message||'');
-    setTimeout(() => showDone(records.length, false), 1800);
+    setProgress(100,'Guardado en dispositivo ✓ — Drive falló',err.message||'');
+    setTimeout(()=>showDone(records.length,false),1800);
   }
 }
 
-async function driveCreateFolder(name, parentId) {
-  const body = { name, mimeType: 'application/vnd.google-apps.folder' };
-  if (parentId) body.parents = [parentId];
-  const r = await fetch('https://www.googleapis.com/drive/v3/files', { method:'POST', headers:{ Authorization:'Bearer '+accessToken, 'Content-Type':'application/json' }, body:JSON.stringify(body) });
-  const d = await r.json();
-  if (d.error) throw new Error(d.error.message);
+async function driveCreateFolder(name,parentId){
+  const body={name,mimeType:'application/vnd.google-apps.folder'};
+  if(parentId)body.parents=[parentId];
+  const r=await fetch('https://www.googleapis.com/drive/v3/files',{method:'POST',headers:{Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json();
+  if(d.error)throw new Error(d.error.message);
   return d.id;
 }
 
-async function driveGetOrCreate(name, parentId) {
-  const q = `name='${name.replace(/'/g,"\\'")}' and mimeType='application/vnd.google-apps.folder' and '${parentId}' in parents and trashed=false`;
-  const r = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id)`, { headers:{ Authorization:'Bearer '+accessToken } });
-  const d = await r.json();
-  if (d.files && d.files.length) return d.files[0].id;
-  return driveCreateFolder(name, parentId);
+async function driveGetOrCreate(name,parentId){
+  const q=`name='${name.replace(/'/g,"\\'")}' and mimeType='application/vnd.google-apps.folder' and '${parentId}' in parents and trashed=false`;
+  const r=await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id)`,{headers:{Authorization:'Bearer '+accessToken}});
+  const d=await r.json();
+  if(d.files&&d.files.length)return d.files[0].id;
+  return driveCreateFolder(name,parentId);
 }
 
-async function driveUpload(name, blob, mimeType, folderId) {
-  const form = new FormData();
-  form.append('metadata', new Blob([JSON.stringify({ name, parents:[folderId] })], { type:'application/json' }));
-  form.append('file', blob);
-  const r = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', { method:'POST', headers:{ Authorization:'Bearer '+accessToken }, body:form });
-  const d = await r.json();
-  if (d.error) throw new Error(d.error.message);
+async function driveUpload(name,blob,mimeType,folderId){
+  const form=new FormData();
+  form.append('metadata',new Blob([JSON.stringify({name,parents:[folderId]})],{type:'application/json'}));
+  form.append('file',blob);
+  const r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{Authorization:'Bearer '+accessToken},body:form});
+  const d=await r.json();
+  if(d.error)throw new Error(d.error.message);
   return d;
 }
 
-// ══════════════════════════════════════════════════════════════════
-// Screen: DONE
-// ══════════════════════════════════════════════════════════════════
-function showDone(count, withDrive) {
-  const s = count!==1?'s':'';
-  $('done-msg').textContent = withDrive
-    ? `${count} archivo${s} guardado${s} en el dispositivo y en Drive.`
-    : `${count} archivo${s} guardado${s} en el dispositivo.`;
-  if (withDrive) { $('done-folder').textContent = `📁 ${currentProject.name} / ${currentDepto}`; $('done-folder').style.display='block'; }
-  else { $('done-folder').style.display='none'; }
-  show('screen-done');
-}
-
-$('btn-nuevo-depto').onclick = () => { pendingFiles=[]; goToDepto(); };
-$('btn-ver-sesion-from-done').onclick = () => { sessionFromScreen='screen-done'; renderSession(); };
-
-// ══════════════════════════════════════════════════════════════════
-// Screen: SESSION
-// ══════════════════════════════════════════════════════════════════
-$('btn-back-from-session').onclick = () => show(sessionFromScreen);
-$('btn-agregar-depto').onclick = goToDepto;
-$('btn-config-from-session').onclick = () => { $('input-client-id').value=prefs.clientId||''; $('config-status').style.display='none'; show('screen-config'); };
-
-async function renderSession() {
-  $('sesion-titulo').textContent = currentProject.name;
-  const all = await dbGetFilesByProject(currentProject.id);
-  const byDepto = {};
-  all.forEach(r => {
-    if (!byDepto[r.depto]) byDepto[r.depto] = { total:0, pending:0 };
-    byDepto[r.depto].total++;
-    if (r.status==='local') byDepto[r.depto].pending++;
-  });
-
-  const deptoNames = Object.keys(byDepto);
-  const totalFiles = all.length;
-  const totalPending = all.filter(r=>r.status==='local').length;
-  $('sesion-total').textContent = `${deptoNames.length} depto${deptoNames.length!==1?'s':''} · ${totalFiles} archivo${totalFiles!==1?'s':''} guardados`;
-
-  if (prefs.clientId && totalPending === 0 && totalFiles > 0) {
-    $('drive-session-status').style.display = 'block';
-    $('drive-session-status').textContent = '✓ Todos los archivos están subidos a Drive';
-  } else { $('drive-session-status').style.display = 'none'; }
-
-  const list = $('session-list');
-  list.innerHTML = '';
-  if (deptoNames.length === 0) {
-    list.innerHTML = '<p class="empty-msg">Todavía no hay deptos en este proyecto.</p>';
+// ═══════════════════════════════════════════════════
+// DONE
+// ═══════════════════════════════════════════════════
+function showDone(count,withDrive){
+  const s=count!==1?'s':'';
+  $('done-msg').textContent=withDrive
+    ?`${count} archivo${s} guardado${s} en el dispositivo y subido${s} a Drive.`
+    :`${count} archivo${s} guardado${s} en el dispositivo.`;
+  if(withDrive){
+    $('done-path').textContent=`📁 ${currentProj.name} / ${currentDepto}`;
+    $('done-path').style.display='block';
   } else {
-    deptoNames.reverse().forEach(nombre => {
-      const counts = byDepto[nombre];
-      const el = document.createElement('div');
-      el.className = 'session-item';
-      let badge = prefs.clientId
-        ? (counts.pending > 0 ? `<span class="badge badge-amber">${counts.pending} pend.</span>` : `<span class="badge badge-green">✓ Drive</span>`)
-        : `<span class="badge badge-blue">${counts.total} arch.</span>`;
-      el.innerHTML = `<span class="sname">${nombre}</span><span class="smeta">${badge}<span style="color:var(--text-tertiary);font-size:14px;margin-left:2px;">›</span></span>`;
-      el.onclick = () => openDeptoDetail(nombre, counts);
-      list.appendChild(el);
-    });
+    $('done-path').style.display='none';
   }
-  show('screen-session');
+  show('s-done');
 }
 
-// ══════════════════════════════════════════════════════════════════
-// Screen: DEPTO DETAIL
-// ══════════════════════════════════════════════════════════════════
-$('btn-back-from-detail').onclick = renderSession;
-$('btn-add-more-to-depto').onclick = () => { $('input-depto').value = detailDeptoName; $('btn-ir-fotos').disabled = false; goToFotos(); };
-$('btn-detail-upload-drive').onclick = async () => {
-  if (!tokenValid()) { doOAuth(); return; }
-  const recs = await dbGetFilesByProjectDepto(currentProject.id, detailDeptoName);
-  const pending = recs.filter(r => r.status==='local');
-  if (!pending.length) return;
-  currentDepto = detailDeptoName;
-  await driveUploadFlow(pending);
-};
+$('btn-done-back').onclick=()=>openDepto(currentDepto);
 
-async function openDeptoDetail(nombre, counts) {
-  detailDeptoName = nombre;
-  $('detail-title').textContent = nombre;
-  $('detail-count-badge').textContent = `${counts.total} arch.`;
-
-  const recs = await dbGetFilesByProjectDepto(currentProject.id, nombre);
-  const pending = recs.filter(r => r.status==='local');
-  const uploaded = recs.filter(r => r.status==='uploaded');
-
-  if (pending.length > 0 && prefs.clientId) {
-    $('detail-pending-section').style.display = 'block';
-    renderMediaGrid($('detail-pending-grid'), pending);
-  } else { $('detail-pending-section').style.display = 'none'; }
-
-  const toShow = prefs.clientId ? uploaded : recs;
-  $('detail-saved-label').textContent = prefs.clientId ? 'Subidos a Drive' : 'En dispositivo';
-  if (toShow.length > 0) { $('detail-saved-section').style.display='block'; renderMediaGrid($('detail-saved-grid'), toShow); }
-  else { $('detail-saved-section').style.display='none'; }
-
-  $('detail-empty').style.display = recs.length===0 ? 'block' : 'none';
-  show('screen-depto-detail');
+// ═══════════════════════════════════════════════════
+// LIGHTBOX
+// ═══════════════════════════════════════════════════
+function openLB(imgSrc,vidSrc,name){
+  $('lb-img').style.display=imgSrc?'block':'none';
+  $('lb-vid').style.display=vidSrc?'block':'none';
+  if(imgSrc)$('lb-img').src=imgSrc;
+  if(vidSrc){$('lb-vid').src=vidSrc;$('lb-vid').load()}
+  $('lb-name').textContent=name||'';
+  $('lb').classList.add('open');
 }
-
-// ══════════════════════════════════════════════════════════════════
-// Lightbox
-// ══════════════════════════════════════════════════════════════════
-function openLightbox(imgSrc, videoSrc, name) {
-  const img=$('lightbox-img'), vid=$('lightbox-video');
-  img.style.display = imgSrc?'block':'none';
-  vid.style.display = videoSrc?'block':'none';
-  if (imgSrc) img.src=imgSrc;
-  if (videoSrc) { vid.src=videoSrc; vid.load(); }
-  $('lightbox-name').textContent = name||'';
-  $('lightbox').classList.add('open');
+function closeLB(){
+  $('lb').classList.remove('open');
+  $('lb-vid').pause();
+  $('lb-img').src='';
+  $('lb-vid').src='';
 }
-function closeLightbox() { $('lightbox').classList.remove('open'); $('lightbox-video').pause(); $('lightbox-img').src=''; $('lightbox-video').src=''; }
-$('lightbox-close').onclick = closeLightbox;
-$('lightbox').onclick = e => { if (e.target===$('lightbox')) closeLightbox(); };
-document.onkeydown = e => { if (e.key==='Escape') closeLightbox(); };
+$('lb-close').onclick=closeLB;
+$('lb').onclick=e=>{if(e.target===$('lb'))closeLB()};
+document.onkeydown=e=>{if(e.key==='Escape')closeLB()};
 </script>
 </body>
 </html>
